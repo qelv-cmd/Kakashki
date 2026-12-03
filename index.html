@@ -1,0 +1,3285 @@
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ИМПЕРИЯ УДОБРЕНИЙ: Вселенная Какашек 💩👑</title>
+    <style>
+        /* ==========================================================================
+           1. CSS ПЕРЕМЕННЫЕ, ТЕМЫ (СВЕТЛАЯ И ТЁМНАЯ НЕОНОВАЯ) И БАЗОВЫЕ СТИЛИ
+           ========================================================================== */
+        :root {
+            --bg-main: #FFFBEB;
+            --bg-pattern: #FDE68A;
+            --bg-card: #FFFFFF;
+            --bg-card-alt: #FEF3C7;
+            --bg-header: rgba(254, 243, 199, 0.92);
+            --text-main: #3E1504;
+            --text-muted: #78350F;
+            --border-color: #3E1504;
+            --shadow-color: #3E1504;
+            --accent-primary: #F59E0B;
+            --accent-secondary: #84CC16;
+            --accent-pop: #EC4899;
+            --accent-cyan: #06B6D4;
+            --gold-grad: linear-gradient(135deg, #FDE047 0%, #F59E0B 50%, #D97706 100%);
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --radius-sm: 12px;
+        }
+
+        body.dark-theme {
+            --bg-main: #120E16;
+            --bg-pattern: #261C30;
+            --bg-card: #1E1726;
+            --bg-card-alt: #2A2035;
+            --bg-header: rgba(30, 23, 38, 0.92);
+            --text-main: #FFFBEB;
+            --text-muted: #D6BCFA;
+            --border-color: #FBBF24;
+            --shadow-color: #000000;
+            --accent-primary: #FBBF24;
+            --accent-secondary: #A3E635;
+            --accent-pop: #F472B6;
+            --accent-cyan: #22D3EE;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-main);
+            background-image: radial-gradient(var(--bg-pattern) 2px, transparent 2px);
+            background-size: 26px 26px;
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            user-select: none;
+        }
+
+        /* Нео-бруталистские карточки и кнопки */
+        .neo-card {
+            background: var(--bg-card);
+            border: 3px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            box-shadow: 0 7px 0 var(--shadow-color);
+            transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.3s ease;
+        }
+
+        .neo-card-alt {
+            background: var(--bg-card-alt);
+            border: 3px solid var(--border-color);
+            border-radius: var(--radius-md);
+            box-shadow: 0 4px 0 var(--shadow-color);
+        }
+
+        .neo-btn {
+            font-family: inherit;
+            font-weight: 800;
+            border: 3px solid var(--border-color);
+            border-radius: var(--radius-md);
+            box-shadow: 0 5px 0 var(--shadow-color);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 18px;
+            color: #3E1504;
+            background: #FDE68A;
+            transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+            text-decoration: none;
+        }
+
+        .neo-btn:hover:not(:disabled) {
+            filter: brightness(1.05);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 0 var(--shadow-color);
+        }
+
+        .neo-btn:active:not(:disabled) {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 var(--shadow-color);
+        }
+
+        .neo-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            filter: grayscale(0.7);
+        }
+
+        .btn-gold { background: var(--gold-grad); color: #270D02; }
+        .btn-lime { background: #A3E635; color: #1A2E05; }
+        .btn-cyan { background: #22D3EE; color: #083344; }
+        .btn-pink { background: #F472B6; color: #500724; }
+        .btn-choco { background: #78350F; color: #FFFBEB; }
+        body.dark-theme .btn-choco { background: #92400E; border-color: #FBBF24; }
+
+        /* Тряска экрана при комбо или мега-смыве */
+        @keyframes screenShake {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            20% { transform: translate(-5px, 3px) rotate(-0.6deg); }
+            40% { transform: translate(5px, -3px) rotate(0.6deg); }
+            60% { transform: translate(-4px, -2px) rotate(-0.4deg); }
+            80% { transform: translate(4px, 2px) rotate(0.4deg); }
+        }
+        .shake-active {
+            animation: screenShake 0.32s ease-in-out;
+        }
+
+        /* Пружинистое сжатие (Squash & Stretch) */
+        @keyframes squishPop {
+            0% { transform: scale(1, 1); }
+            28% { transform: scale(1.26, 0.74); }
+            55% { transform: scale(0.86, 1.16); }
+            78% { transform: scale(1.07, 0.94); }
+            100% { transform: scale(1, 1); }
+        }
+        .animate-squish {
+            animation: squishPop 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(-2deg); }
+            50% { transform: translateY(-8px) rotate(2deg); }
+        }
+        .animate-float {
+            animation: floatSlow 3s ease-in-out infinite;
+        }
+
+        @keyframes spinRays {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* ==========================================================================
+           2. ШАПКА, НАВИГАЦИЯ ПО ВКЛАДКАМ И ПЕЙЗАЖ ЭКРАНА
+           ========================================================================== */
+        #physics-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 60;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: var(--bg-header);
+            backdrop-filter: blur(12px);
+            border-bottom: 3px solid var(--border-color);
+            padding: 10px 16px;
+        }
+
+        .header-inner {
+            max-width: 1240px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: var(--gold-grad);
+            border: 3px solid var(--border-color);
+            box-shadow: 0 3px 0 var(--shadow-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+        }
+
+        .brand-title {
+            font-size: 1.15rem;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+
+        .brand-sub {
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            letter-spacing: 0.05em;
+        }
+
+        .header-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        select.neo-select {
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.85rem;
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            border: 3px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-main);
+            box-shadow: 0 3px 0 var(--shadow-color);
+            cursor: pointer;
+            outline: none;
+        }
+
+        /* Навигация по вкладкам */
+        .tabs-bar {
+            max-width: 1240px;
+            margin: 18px auto 0;
+            padding: 0 16px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            font-family: inherit;
+            font-weight: 900;
+            font-size: 0.92rem;
+            padding: 10px 16px;
+            border-radius: 16px;
+            border: 3px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-main);
+            box-shadow: 0 4px 0 var(--shadow-color);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.12s ease;
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .tab-btn.active {
+            background: var(--gold-grad);
+            color: #270D02;
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 var(--shadow-color);
+        }
+
+        main {
+            max-width: 1240px;
+            margin: 20px auto 60px;
+            padding: 0 16px;
+        }
+
+        .tab-panel {
+            display: none;
+            animation: fadeInPanel 0.25s ease;
+        }
+        .tab-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeInPanel {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ==========================================================================
+           3. СЕТКИ И КОМПОНЕНТЫ РАЗДЕЛОВ
+           ========================================================================== */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        @media (min-width: 900px) {
+            .grid-2 { grid-template-columns: 1.15fr 0.85fr; }
+            .grid-2-eq { grid-template-columns: 1fr 1fr; }
+        }
+
+        .section-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            border: 2px solid var(--border-color);
+            background: var(--bg-card-alt);
+            font-size: 0.78rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        h2.section-title {
+            font-size: clamp(1.5rem, 3vw, 2.25rem);
+            font-weight: 900;
+            line-height: 1.15;
+            margin-bottom: 10px;
+        }
+
+        /* Скины снарядов песочницы */
+        .skin-selector {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 14px 0;
+        }
+
+        .skin-chip {
+            padding: 8px 12px;
+            border-radius: 12px;
+            border: 2px solid var(--border-color);
+            background: var(--bg-card-alt);
+            color: var(--text-main);
+            font-weight: 800;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+        .skin-chip.selected {
+            background: #A3E635;
+            color: #1A2E05;
+            box-shadow: 0 3px 0 var(--shadow-color);
+            transform: translateY(-2px);
+        }
+
+        /* Комбо-индикатор */
+        .combo-pill {
+            position: fixed;
+            top: 84px;
+            left: 50%;
+            transform: translateX(-50%) scale(0);
+            z-index: 70;
+            background: linear-gradient(135deg, #EC4899, #F59E0B);
+            color: #FFF;
+            border: 3px solid #3E1504;
+            border-radius: 999px;
+            padding: 6px 20px;
+            font-weight: 900;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 0 #3E1504;
+            pointer-events: none;
+            transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+            text-shadow: 1px 2px 0 #3E1504;
+        }
+        .combo-pill.visible {
+            transform: translateX(-50%) scale(1);
+        }
+
+        /* Унитаз-портал в Hero */
+        .portal-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: radial-gradient(circle at center, rgba(34, 211, 238, 0.25) 0%, transparent 70%);
+            border-radius: 20px;
+            border: 3px dashed var(--border-color);
+            text-align: center;
+            position: relative;
+        }
+
+        /* Кликер зона */
+        .clicker-stage {
+            position: relative;
+            width: 240px;
+            height: 240px;
+            margin: 14px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sunburst-bg {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: repeating-conic-gradient(
+                from 0deg,
+                rgba(251, 191, 36, 0.35) 0deg 15deg,
+                rgba(163, 230, 53, 0.15) 15deg 30deg
+            );
+            border: 3px dashed var(--border-color);
+            animation: spinRays 22s linear infinite;
+        }
+
+        .boss-click-target {
+            position: relative;
+            z-index: 2;
+            width: 196px;
+            height: 196px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 4px solid var(--border-color);
+            box-shadow: 0 8px 0 var(--shadow-color);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: filter 0.15s;
+        }
+        .boss-click-target:hover {
+            filter: brightness(1.04);
+        }
+
+        /* Прогресс бар */
+        .progress-track {
+            width: 100%;
+            height: 16px;
+            background: var(--bg-card-alt);
+            border: 2px solid var(--border-color);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: var(--gold-grad);
+            width: 0%;
+            transition: width 0.2s ease;
+        }
+
+        /* Всплывающие цифры урона/дохода */
+        @keyframes floatNumber {
+            0% { opacity: 1; transform: translate(-50%, 0) scale(0.7); }
+            45% { opacity: 1; transform: translate(-50%, -45px) scale(1.25); }
+            100% { opacity: 0; transform: translate(-50%, -95px) scale(0.95); }
+        }
+        .floating-text {
+            position: fixed;
+            z-index: 90;
+            pointer-events: none;
+            font-weight: 900;
+            font-size: 1.45rem;
+            color: #FBBF24;
+            text-shadow: 2px 2px 0 #3E1504, -1px -1px 0 #3E1504, 1px -1px 0 #3E1504, -1px 1px 0 #3E1504;
+            animation: floatNumber 0.8s ease-out forwards;
+        }
+
+        /* Золотая бонусная муха / метеорит */
+        @keyframes flyAcross {
+            0% { left: -90px; transform: translateY(0px) rotate(5deg); }
+            25% { transform: translateY(-25px) rotate(-5deg); }
+            50% { transform: translateY(15px) rotate(8deg); }
+            75% { transform: translateY(-20px) rotate(-4deg); }
+            100% { left: calc(100vw + 90px); transform: translateY(0px) rotate(5deg); }
+        }
+        .golden-event-entity {
+            position: fixed;
+            top: 28%;
+            z-index: 85;
+            padding: 10px 16px;
+            border-radius: 999px;
+            background: var(--gold-grad);
+            border: 3px solid #3E1504;
+            box-shadow: 0 6px 0 #3E1504;
+            font-weight: 900;
+            font-size: 1.1rem;
+            color: #270D02;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            animation: flyAcross 9s linear forwards;
+        }
+
+        /* Список апгрейдов */
+        .upgrade-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 14px;
+            background: var(--bg-card-alt);
+            border: 3px solid var(--border-color);
+            border-radius: var(--radius-md);
+            box-shadow: 0 4px 0 var(--shadow-color);
+            margin-bottom: 10px;
+            transition: transform 0.12s ease, border-color 0.2s ease;
+        }
+        .upgrade-item.can-afford {
+            border-color: #84CC16;
+            background: linear-gradient(90deg, var(--bg-card-alt) 0%, rgba(163, 230, 53, 0.14) 100%);
+        }
+
+        .upgrade-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: var(--bg-card);
+            border: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            flex-shrink: 0;
+        }
+
+        /* Под-вкладки магазина и панель массовой покупки */
+        .shop-subtabs {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        @media (min-width: 600px) {
+            .shop-subtabs { grid-template-columns: repeat(4, 1fr); }
+        }
+        .subtab-btn {
+            font-family: inherit;
+            font-weight: 900;
+            font-size: 0.82rem;
+            padding: 8px 10px;
+            border-radius: 12px;
+            border: 2px solid var(--border-color);
+            background: var(--bg-card-alt);
+            color: var(--text-main);
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.12s ease;
+        }
+        .subtab-btn.active {
+            background: var(--gold-grad);
+            color: #270D02;
+            box-shadow: 0 3px 0 var(--shadow-color);
+            transform: translateY(-2px);
+        }
+
+        .bulk-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 8px 12px;
+            background: var(--bg-card-alt);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+        .bulk-chip {
+            font-family: inherit;
+            font-weight: 900;
+            font-size: 0.8rem;
+            padding: 5px 12px;
+            border-radius: 9px;
+            border: 2px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-main);
+            cursor: pointer;
+        }
+        .bulk-chip.active {
+            background: #22D3EE;
+            color: #083344;
+            box-shadow: 0 2px 0 var(--shadow-color);
+        }
+
+        /* Активные навыки (Бусты) */
+        .skills-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin: 12px 0;
+        }
+        .skill-btn {
+            position: relative;
+            overflow: hidden;
+            font-family: inherit;
+            font-weight: 900;
+            font-size: 0.78rem;
+            padding: 9px 6px;
+            border-radius: 14px;
+            border: 3px solid var(--border-color);
+            background: var(--bg-card-alt);
+            color: var(--text-main);
+            box-shadow: 0 4px 0 var(--shadow-color);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            transition: transform 0.1s;
+        }
+        .skill-btn:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 var(--shadow-color);
+        }
+        .skill-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.82;
+        }
+        .skill-btn.running {
+            background: linear-gradient(135deg, #EC4899, #F59E0B);
+            color: #FFF;
+        }
+        .skill-cd-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 0%;
+            background: rgba(15, 23, 42, 0.55);
+            pointer-events: none;
+            transition: height 0.2s linear;
+        }
+
+        /* Орбитальные здания вокруг кликера */
+        .reactor-orbit-badges {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+            min-height: 34px;
+            margin-top: 6px;
+        }
+        .orbit-badge {
+            padding: 3px 8px;
+            border-radius: 999px;
+            border: 2px solid var(--border-color);
+            background: var(--bg-card-alt);
+            font-size: 0.76rem;
+            font-weight: 900;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Древо мутаций (ветки исследований) */
+        .mutation-tree {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            position: relative;
+        }
+        .mutation-node {
+            position: relative;
+            padding: 12px 14px;
+            border-radius: 16px;
+            border: 3px solid var(--border-color);
+            background: var(--bg-card-alt);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            box-shadow: 0 4px 0 var(--shadow-color);
+        }
+        .mutation-node.researched {
+            background: linear-gradient(135deg, rgba(34, 211, 238, 0.22), rgba(163, 230, 53, 0.22));
+            border-color: #06B6D4;
+        }
+        .mutation-node.locked-branch {
+            opacity: 0.55;
+        }
+
+        /* Детальная статистика */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-top: 12px;
+            text-align: left;
+        }
+        .stat-box {
+            padding: 8px 10px;
+            border-radius: 12px;
+            border: 2px solid var(--border-color);
+            background: var(--bg-card-alt);
+            font-size: 0.76rem;
+            font-weight: 800;
+        }
+        .stat-box strong {
+            display: block;
+            font-size: 0.95rem;
+            font-weight: 900;
+            color: var(--accent-primary);
+        }
+
+        /* Сетка ачивок */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .ach-card {
+            padding: 8px;
+            border-radius: 12px;
+            border: 2px solid var(--border-color);
+            text-align: center;
+            background: var(--bg-card-alt);
+            font-size: 0.75rem;
+            font-weight: 800;
+            transition: transform 0.15s;
+        }
+        .ach-card.locked {
+            opacity: 0.45;
+            filter: grayscale(1);
+        }
+        .ach-card.unlocked {
+            background: linear-gradient(180deg, rgba(251,191,36,0.35), rgba(163,230,53,0.25));
+            box-shadow: 0 3px 0 var(--shadow-color);
+        }
+
+        /* Конструктор персонажа */
+        .studio-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 6px;
+            margin-bottom: 14px;
+        }
+        .studio-opt-btn {
+            padding: 8px 12px;
+            border-radius: 12px;
+            border: 2px solid var(--border-color);
+            background: var(--bg-card-alt);
+            color: var(--text-main);
+            font-weight: 800;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+        .studio-opt-btn.active {
+            background: var(--gold-grad);
+            color: #270D02;
+            box-shadow: 0 3px 0 var(--shadow-color);
+        }
+
+        /* Бристольская шкала */
+        .bristol-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+            gap: 10px;
+            margin: 16px 0;
+        }
+        .bristol-card {
+            padding: 10px;
+            border-radius: 16px;
+            border: 3px solid var(--border-color);
+            background: var(--bg-card-alt);
+            color: var(--text-main);
+            cursor: pointer;
+            text-align: center;
+            box-shadow: 0 4px 0 var(--shadow-color);
+            transition: transform 0.1s;
+        }
+        .bristol-card.active {
+            background: var(--gold-grad);
+            color: #270D02;
+            transform: translateY(-3px);
+        }
+
+        /* Ползунки калькулятора */
+        input[type="range"] {
+            width: 100%;
+            accent-color: #F59E0B;
+            height: 10px;
+            cursor: pointer;
+        }
+
+        /* Аркадный холст */
+        #arcade-canvas {
+            width: 100%;
+            max-width: 680px;
+            height: 400px;
+            display: block;
+            margin: 0 auto;
+            border-radius: 20px;
+            border: 4px solid var(--border-color);
+            background: linear-gradient(180deg, #0EA5E9 0%, #BAE6FD 75%, #84CC16 75%, #4D7C0F 100%);
+            box-shadow: 0 6px 0 var(--shadow-color);
+            touch-action: none;
+            cursor: ew-resize;
+        }
+        body.dark-theme #arcade-canvas {
+            background: linear-gradient(180deg, #1E1B4B 0%, #312E81 75%, #365314 75%, #1A2E05 100%);
+        }
+
+        /* Всплывающие тосты */
+        #toast-stack {
+            position: fixed;
+            bottom: 18px;
+            right: 18px;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-width: 320px;
+            pointer-events: none;
+        }
+        .toast-msg {
+            background: #270D02;
+            color: #FFFBEB;
+            border: 3px solid #FBBF24;
+            border-radius: 14px;
+            padding: 10px 14px;
+            font-size: 0.86rem;
+            font-weight: 800;
+            box-shadow: 0 5px 0 rgba(0,0,0,0.4);
+            animation: slideToast 0.25s ease;
+        }
+        @keyframes slideToast {
+            from { opacity: 0; transform: translateY(15px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Утилиты отступов */
+        .p-24 { padding: 24px; }
+        .p-18 { padding: 18px; }
+        .mb-12 { margin-bottom: 12px; }
+        .mb-18 { margin-bottom: 18px; }
+        .mt-14 { margin-top: 14px; }
+        .flex-wrap-gap { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+        .stat-pill {
+            padding: 6px 12px;
+            border-radius: 12px;
+            border: 2px solid var(--border-color);
+            background: var(--bg-card-alt);
+            font-weight: 900;
+            font-size: 0.88rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Полноэкранный физический холст -->
+    <canvas id="physics-canvas"></canvas>
+
+    <!-- Плавающий индикатор комбо -->
+    <div id="combo-indicator" class="combo-pill">🔥 КОМБО x2!</div>
+
+    <!-- Стек уведомлений -->
+    <div id="toast-stack"></div>
+
+    <!-- Шапка сайта -->
+    <header>
+        <div class="header-inner">
+            <div class="brand">
+                <div class="brand-logo animate-float">💩</div>
+                <div>
+                    <div class="brand-title">ИМПЕРИЯ УДОБРЕНИЙ</div>
+                    <div class="brand-sub">Музей, Лаборатория & Вселенная Какашек 👑</div>
+                </div>
+            </div>
+
+            <div class="header-controls">
+                <!-- Выбор звукового пресета -->
+                <select id="sound-preset-select" class="neo-select" title="Выбор стиля звуков">
+                    <option value="classic">🔊 Классический «Бульк»</option>
+                    <option value="laser">🛸 Космический лазер-пук</option>
+                    <option value="royal">🎺 Королевский фанфарный</option>
+                    <option value="retro">👾 Ретро 8-бит</option>
+                </select>
+
+                <!-- Вкл/Выкл звука -->
+                <button id="sound-toggle-btn" class="neo-btn btn-lime" style="padding: 8px 12px;">
+                    <span id="sound-status-icon">🔊</span>
+                </button>
+
+                <!-- Переключатель Светлой / Тёмной неоновой темы -->
+                <button id="theme-toggle-btn" class="neo-btn btn-cyan" style="padding: 8px 12px;" title="Сменить тему оформления">
+                    <span id="theme-icon">🌙</span>
+                    <span class="hide-mobile" id="theme-label">Неон</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Навигация по разделам -->
+    <nav class="tabs-bar" aria-label="Разделы вселенной">
+        <button class="tab-btn active" data-tab="sandbox">🚽 Песочница & Портал</button>
+        <button class="tab-btn" data-tab="clicker">🏭 Био-Империя (RPG)</button>
+        <button class="tab-btn" data-tab="studio">🎨 Кака-Босс Студия</button>
+        <button class="tab-btn" data-tab="lab">🔬 Лаборатория & Шкала</button>
+        <button class="tab-btn" data-tab="arcade">🕹️ Аркада: Ловец Кучек</button>
+        <button class="tab-btn" data-tab="wiki">📚 Энциклопедия</button>
+    </nav>
+
+    <!-- Основная область вкладок -->
+    <main id="app-main">
+
+        <!-- ==================================================================
+             ВКЛАДКА 1: ЖИВАЯ ФИЗИЧЕСКАЯ ПЕСОЧНИЦА & УНИТАЗ-ПОРТАЛ
+             ================================================================== -->
+        <section id="tab-sandbox" class="tab-panel active">
+            <div class="neo-card p-24">
+                <div class="grid-2">
+                    <div>
+                        <div class="section-badge">🌌 Интерактивная физика реального времени</div>
+                        <h2 class="section-title">Живая Песочница и Великий Унитаз-Портал 🚽</h2>
+                        <p style="color: var(--text-muted); font-weight: 700; line-height: 1.5;">
+                            Кликайте в любое пустое место экрана или жмите кнопки запуска! Снаряды обладают массой, упругостью, сталкиваются друг с другом и затягиваются в гигантский водоворот при активации <strong>МЕГА-СМЫВА</strong>.
+                        </p>
+
+                        <!-- Выбор скина снарядов -->
+                        <div class="mt-14">
+                            <div style="font-weight: 900; font-size: 0.9rem;">Выберите тип снаряда:</div>
+                            <div class="skin-selector" id="projectile-skins">
+                                <button class="skin-chip selected" data-skin="classic">💩 Классика</button>
+                                <button class="skin-chip" data-skin="gold">👑💩 Золотой слиток</button>
+                                <button class="skin-chip" data-skin="comet">☄️💩 Космическая комета</button>
+                                <button class="skin-chip" data-skin="unicorn">🦄💩 Радужный единорог</button>
+                                <button class="skin-chip" data-skin="wombat">🟫 Кубик вомбата</button>
+                                <button class="skin-chip" data-skin="custom">🎭 Мой Кака-Босс</button>
+                            </div>
+                        </div>
+
+                        <!-- Главные кнопки управления физикой -->
+                        <div class="flex-wrap-gap mt-14">
+                            <button id="btn-throw-one" class="neo-btn btn-choco" style="font-size: 1.05rem; padding: 13px 20px;">
+                                💩 Бросить какашку!
+                            </button>
+                            <button id="btn-meteor-shower" class="neo-btn btn-gold">
+                                🌧️ Метеоритный дождь
+                            </button>
+                            <button id="btn-zero-g" class="neo-btn btn-pink">
+                                🚀 Антигравитация: <span id="zero-g-state">ВЫКЛ</span>
+                            </button>
+                            <button id="btn-mega-flush" class="neo-btn btn-cyan" style="font-size: 1.05rem;">
+                                🌊🚽 МЕГА-СМЫВ (<span id="sandbox-count">0</span>)
+                            </button>
+                        </div>
+
+                        <div class="flex-wrap-gap mt-14">
+                            <div class="stat-pill">🔥 Макс. комбо: <span id="max-combo-stat">1</span>x</div>
+                            <div class="stat-pill">💥 Всего запущено: <span id="total-spawned-stat">0</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Интерактивный Унитаз-Портал -->
+                    <div class="portal-box">
+                        <div style="font-weight: 900; font-size: 0.95rem; margin-bottom: 8px;">
+                            🌀 ЦЕНТР ВОДОВОРОТА (Жми для залпа!)
+                        </div>
+                        <div id="toilet-portal-svg" style="cursor: pointer; transition: transform 0.2s;" title="Кликни по порталу!">
+                            <svg width="190" height="190" viewBox="0 0 200 200" fill="none">
+                                <!-- Сияние портала -->
+                                <circle cx="100" cy="115" r="72" fill="#22D3EE" opacity="0.22"/>
+                                <!-- Бачок унитаза -->
+                                <rect x="52" y="18" width="96" height="58" rx="14" fill="#FFFFFF" stroke="#3E1504" stroke-width="6"/>
+                                <rect x="46" y="12" width="108" height="14" rx="7" fill="#FDE68A" stroke="#3E1504" stroke-width="5"/>
+                                <!-- Золотая кнопка смыва -->
+                                <rect x="86" y="28" width="28" height="14" rx="6" fill="#FBBF24" stroke="#3E1504" stroke-width="4"/>
+                                <!-- Ножка -->
+                                <path d="M68 135 L132 135 L142 184 L58 184 Z" fill="#E2E8F0" stroke="#3E1504" stroke-width="6" stroke-linejoin="round"/>
+                                <!-- Чаша -->
+                                <ellipse cx="100" cy="108" rx="64" ry="38" fill="#FFFFFF" stroke="#3E1504" stroke-width="6"/>
+                                <!-- Водоворот внутри -->
+                                <ellipse cx="100" cy="108" rx="48" ry="26" fill="#06B6D4" stroke="#3E1504" stroke-width="4"/>
+                                <path d="M72 108 C82 94, 118 94, 128 108 C118 122, 82 122, 72 108 Z" fill="#67E8F9" opacity="0.8"/>
+                                <path d="M86 108 C92 101, 108 101, 114 108" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+                                <!-- Крышка -->
+                                <ellipse cx="100" cy="76" rx="52" ry="12" fill="#FBBF24" stroke="#3E1504" stroke-width="5"/>
+                            </svg>
+                        </div>
+                        <p style="font-size: 0.8rem; font-weight: 800; color: var(--text-muted); margin-top: 6px;">
+                            При нажатии «МЕГА-СМЫВ» все объекты затягиваются прямо в центр экрана!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             ВКЛАДКА 2: ПОЛНОЦЕННАЯ RPG-КЛИКЕР ИГРА «ФАБРИКА БИО-ИМПЕРИИ»
+             ================================================================== -->
+        <section id="tab-clicker" class="tab-panel">
+            <div class="grid-2">
+                <!-- Левая панель: Персонаж, ранг, активные бусты, клик и престиж -->
+                <div class="neo-card p-24" style="text-align: center;">
+                    <div class="flex-wrap-gap" style="justify-content: space-between; margin-bottom: 10px;">
+                        <span class="section-badge" style="margin:0;">👑 Ранг: <span id="player-rank-name">Новичок с лопаткой</span></span>
+                        <div class="flex-wrap-gap" style="gap:6px;">
+                            <span class="stat-pill" style="background: #CFFAFE; color: #083344;">💎 Кристаллы: <span id="bio-crystals-display">0</span></span>
+                            <span class="stat-pill" style="background: var(--gold-grad); color: #270D02;">🧻 Рулоны: <span id="golden-rolls-display">0</span></span>
+                        </div>
+                    </div>
+
+                    <!-- Табло валюты -->
+                    <div class="neo-card-alt p-18 mb-12">
+                        <div style="font-size: 0.8rem; font-weight: 900; text-transform: uppercase; color: var(--text-muted);">
+                            Запасы Элитного Перегноя
+                        </div>
+                        <div id="rpg-score" style="font-size: clamp(2.1rem, 4vw, 3.1rem); font-weight: 900; line-height: 1.1; margin: 4px 0;">
+                            0
+                        </div>
+                        <div class="flex-wrap-gap" style="justify-content: center; font-size: 0.84rem; font-weight: 800;">
+                            <span>👆 Клик: +<span id="rpg-cpc">1</span></span>
+                            <span>⚙️ GPS: <span id="rpg-cps">0</span>/сек</span>
+                            <span>💥 Крит: <span id="rpg-crit-stat">5% (x3)</span></span>
+                            <span id="frenzy-badge" style="display:none; background:#EC4899; color:#fff; padding:2px 8px; border-radius:999px;">⚡ БЕЗУМИЕ x10!</span>
+                        </div>
+                    </div>
+
+                    <!-- Прогресс до следующего ранга -->
+                    <div style="text-align: left; margin-bottom: 10px;">
+                        <div style="display:flex; justify-content:space-between; font-size:0.78rem; font-weight:800; margin-bottom:4px;">
+                            <span>Прогресс ранга</span>
+                            <span id="rank-progress-text">0 / 500</span>
+                        </div>
+                        <div class="progress-track">
+                            <div id="rank-progress-bar" class="progress-fill"></div>
+                        </div>
+                    </div>
+
+                    <!-- Интерактивный кастомный талисман -->
+                    <div class="clicker-stage">
+                        <div class="sunburst-bg"></div>
+                        <button id="rpg-click-target" class="boss-click-target" aria-label="Кликнуть по Кака-Боссу">
+                            <div id="rpg-mascot-container" style="width: 155px; height: 155px;"></div>
+                        </button>
+                    </div>
+
+                    <!-- Визуальные мини-иконки купленных зданий вокруг реактора -->
+                    <div id="reactor-orbit-badges" class="reactor-orbit-badges" title="Активные постройки империи"></div>
+
+                    <!-- Панель активных навыков (Бусты с кулдауном) -->
+                    <div class="skills-bar">
+                        <button id="skill-press" class="skill-btn" title="x5 к силе клика на 10 сек">
+                            <div class="skill-cd-overlay" id="cd-press"></div>
+                            <span style="font-size:1.3rem;">🔨</span>
+                            <span>Турбо-Прес</span>
+                            <span id="status-press" style="font-size:0.7rem; color:var(--text-muted);">x5 Клик (10с)</span>
+                        </button>
+                        <button id="skill-meteor" class="skill-btn" title="Мгновенно +30 сек GPS и салют в песочнице">
+                            <div class="skill-cd-overlay" id="cd-meteor"></div>
+                            <span style="font-size:1.3rem;">☄️</span>
+                            <span>Метеорит</span>
+                            <span id="status-meteor" style="font-size:0.7rem; color:var(--text-muted);">+30с GPS</span>
+                        </button>
+                        <button id="skill-rush" class="skill-btn" title="100% шанс крита на 12 сек">
+                            <div class="skill-cd-overlay" id="cd-rush"></div>
+                            <span style="font-size:1.3rem;">👑</span>
+                            <span>Лихорадка</span>
+                            <span id="status-rush" style="font-size:0.7rem; color:var(--text-muted);">100% Крит (12с)</span>
+                        </button>
+                    </div>
+
+                    <!-- Престиж -->
+                    <div class="flex-wrap-gap" style="justify-content: center; margin-top: 8px;">
+                        <button id="btn-prestige" class="neo-btn btn-gold" disabled>
+                            🌀 Великий Смыв Перерождения (+<span id="prestige-claim-preview">0</span> 🧻)
+                        </button>
+                    </div>
+                    <p style="font-size: 0.74rem; font-weight: 700; color: var(--text-muted); margin-top: 6px;">
+                        Перерождение от 25 000 перегноя. Каждый Золотой Рулон даёт +25% к доходу + валюту для Вечного Магазина!
+                    </p>
+
+                    <!-- Детальная сводка аналитики -->
+                    <div class="stats-grid">
+                        <div class="stat-box">Общий доход в сек (GPS)<strong id="stat-gps">0 / сек</strong></div>
+                        <div class="stat-box">Сила клика / Крит<strong id="stat-click-crit">1 / 5% (x3)</strong></div>
+                        <div class="stat-box">Бонус Золотых Рулонов<strong id="stat-prestige-mult">+0% (x1.00)</strong></div>
+                        <div class="stat-box">Куплено апгрейдов / Зданий<strong id="stat-total-bought">0 / 0</strong></div>
+                    </div>
+
+                    <!-- Достижения -->
+                    <div style="margin-top: 16px; text-align: left;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+                            <h3 style="font-size: 1rem; font-weight: 900;">🏅 Зал Славы (<span id="ach-unlocked-count">0</span>/14)</h3>
+                            <div style="display:flex; gap:6px;">
+                                <button id="btn-export-save" class="neo-btn btn-cyan" style="padding: 4px 10px; font-size: 0.75rem;">💾 Экспорт</button>
+                                <button id="btn-hard-reset" class="neo-btn" style="padding: 4px 10px; font-size: 0.75rem; background: #FCA5A5;">🔄 Сброс</button>
+                            </div>
+                        </div>
+                        <div id="rpg-achievements-grid" class="achievements-grid"></div>
+                    </div>
+                </div>
+
+                <!-- Правая панель: 4-категорийное Древо Технологий и Улучшений -->
+                <div class="neo-card p-24">
+                    <div class="section-badge">🏗️ Инженерный центр и экономика</div>
+                    <h2 class="section-title" style="font-size: 1.55rem;">Древо Технологий и Улучшений</h2>
+
+                    <!-- 4 категории улучшений -->
+                    <div class="shop-subtabs" id="shop-category-tabs">
+                        <button class="subtab-btn active" data-shop="buildings">🏭 Здания (10)</button>
+                        <button class="subtab-btn" data-shop="boosters">🔧 Усилители</button>
+                        <button class="subtab-btn" data-shop="mutations">🧬 Мутации</button>
+                        <button class="subtab-btn" data-shop="prestige">🧻 Престиж</button>
+                    </div>
+
+                    <!-- Панель массовой покупки (отображается для Зданий) -->
+                    <div class="bulk-bar" id="bulk-buy-bar">
+                        <span style="font-size: 0.8rem; font-weight: 900;">Режим покупки:</span>
+                        <div style="display:flex; gap:6px;">
+                            <button class="bulk-chip active" data-bulk="1">x1</button>
+                            <button class="bulk-chip" data-bulk="10">x10</button>
+                            <button class="bulk-chip" data-bulk="max">MAX</button>
+                        </div>
+                    </div>
+
+                    <!-- Динамический контейнер активной категории улучшений -->
+                    <div id="rpg-shop-container" style="max-height: 680px; overflow-y: auto; padding-right: 4px;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             ВКЛАДКА 3: КОНСТРУКТОР ПЕРСОНАЖА «СОЗДАЙ СВОЕГО КАКА-БОССА»
+             ================================================================== -->
+        <section id="tab-studio" class="tab-panel">
+            <div class="neo-card p-24">
+                <div class="grid-2">
+                    <!-- Предпросмотр персонажа -->
+                    <div class="neo-card-alt p-24" style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
+                        <div class="section-badge">✨ Студия Кастомизации</div>
+                        <h2 class="section-title" style="font-size: 1.6rem;">Твой Личный Кака-Босс</h2>
+                        
+                        <div id="studio-preview-box" style="width: 240px; height: 240px; margin: 14px auto; background: var(--bg-card); border: 4px solid var(--border-color); border-radius: 28px; box-shadow: 0 7px 0 var(--shadow-color); display:flex; align-items:center; justify-content:center; padding: 14px;">
+                            <!-- SVG рендерится динамически -->
+                        </div>
+
+                        <div class="flex-wrap-gap" style="justify-content: center; margin-top: 10px;">
+                            <button id="btn-random-boss" class="neo-btn btn-pink">🎲 Случайный образ</button>
+                            <button id="btn-apply-boss" class="neo-btn btn-lime">✅ Сделать талисманом кликера!</button>
+                        </div>
+                    </div>
+
+                    <!-- Панель настроек -->
+                    <div>
+                        <h3 style="font-weight: 900; font-size: 1rem;">1. Форма и текстура:</h3>
+                        <div class="studio-options" data-category="body">
+                            <button class="studio-opt-btn active" data-val="classic">💩 Классический вихрь</button>
+                            <button class="studio-opt-btn" data-val="gold">🏆 Золотой слиток</button>
+                            <button class="studio-opt-btn" data-val="cyber">⚡ Киберпанк-неон</button>
+                            <button class="studio-opt-btn" data-val="wombat">🟫 Кубик вомбата</button>
+                            <button class="studio-opt-btn" data-val="icecream">🍦 Мороженое-маскировка</button>
+                        </div>
+
+                        <h3 style="font-weight: 900; font-size: 1rem;">2. Выражение глаз:</h3>
+                        <div class="studio-options" data-category="eyes">
+                            <button class="studio-opt-btn active" data-val="anime">🥺 Милые аниме</button>
+                            <button class="studio-opt-btn" data-val="angry">😠 Боевые злые</button>
+                            <button class="studio-opt-btn" data-val="laser">🔴 Лазерные лучи</button>
+                            <button class="studio-opt-btn" data-val="thug">😎 Очки Thug Life</button>
+                            <button class="studio-opt-btn" data-val="hearts">😍 Влюблённые сердечки</button>
+                        </div>
+
+                        <h3 style="font-weight: 900; font-size: 1rem;">3. Головной убор:</h3>
+                        <div class="studio-options" data-category="hat">
+                            <button class="studio-opt-btn active" data-val="crown">👑 Корона императора</button>
+                            <button class="studio-opt-btn" data-val="plunger">🪠 Вантуз на голове</button>
+                            <button class="studio-opt-btn" data-val="astro">👨‍🚀 Шлем космонавта</button>
+                            <button class="studio-opt-btn" data-val="tophat">🎩 Цилиндр джентльмена</button>
+                            <button class="studio-opt-btn" data-val="none">🚫 Без шляпы</button>
+                        </div>
+
+                        <h3 style="font-weight: 900; font-size: 1rem;">4. Спецэффект и аура:</h3>
+                        <div class="studio-options" data-category="aura">
+                            <button class="studio-opt-btn active" data-val="flies">🪰 Мушки-спутники</button>
+                            <button class="studio-opt-btn" data-val="glow">✨ Золотое сияние</button>
+                            <button class="studio-opt-btn" data-val="rainbow">🌈 Радужный шлейф</button>
+                            <button class="studio-opt-btn" data-val="fire">🔥 Огненная аура</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             ВКЛАДКА 4: НАУЧНО-ЮМОРИСТИЧЕСКАЯ ЛАБОРАТОРИЯ
+             ================================================================== -->
+        <section id="tab-lab" class="tab-panel">
+            <!-- Бристольская шкала 2.0 -->
+            <div class="neo-card p-24 mb-18">
+                <div class="section-badge">🔬 Институт Гастро-Аналитики</div>
+                <h2 class="section-title">Бристольская Шкала 2.0</h2>
+                <p style="color: var(--text-muted); font-weight: 700;">
+                    Выберите образец от 1 до 7 для мгновенного анализа гидратации, уровня клетчатки и получения рецепта дня!
+                </p>
+
+                <div id="bristol-2-grid" class="bristol-grid"></div>
+                <div id="bristol-2-detail" class="neo-card-alt p-24"></div>
+            </div>
+
+            <!-- Калькулятор «Твой след в истории Земли» -->
+            <div class="neo-card p-24">
+                <div class="section-badge">🌍 Эко-Математика</div>
+                <h2 class="section-title">Калькулятор «Твой след в истории Земли»</h2>
+                <div class="grid-2-eq grid-2 mt-14">
+                    <div class="neo-card-alt p-18">
+                        <div class="mb-18">
+                            <label style="display:flex; justify-content:space-between; font-weight:900; margin-bottom:6px;">
+                                <span>🎂 Ваш возраст:</span>
+                                <span><span id="calc-age-val">25</span> лет</span>
+                            </label>
+                            <input type="range" id="calc-age" min="5" max="100" value="25">
+                        </div>
+
+                        <div class="mb-18">
+                            <label style="display:flex; justify-content:space-between; font-weight:900; margin-bottom:6px;">
+                                <span>☕ Чашек кофе в день:</span>
+                                <span><span id="calc-coffee-val">2</span> шт.</span>
+                            </label>
+                            <input type="range" id="calc-coffee" min="0" max="8" value="2">
+                        </div>
+
+                        <div>
+                            <label style="display:flex; justify-content:space-between; font-weight:900; margin-bottom:6px;">
+                                <span>🥦 Любовь к овощам и клетчатке:</span>
+                                <span><span id="calc-fiber-val">70</span>%</span>
+                            </label>
+                            <input type="range" id="calc-fiber" min="10" max="100" value="70">
+                        </div>
+                    </div>
+
+                    <div class="neo-card-alt p-18" style="display:flex; flex-direction:column; justify-content:center; gap:10px;">
+                        <div style="font-size: 0.8rem; font-weight: 900; text-transform: uppercase; color: var(--text-muted);">
+                            Ваш планетарный вклад:
+                        </div>
+                        <div style="font-size: 1.8rem; font-weight: 900; color: var(--accent-primary);">
+                            💩 <span id="calc-tons-result">1.35</span> тонн органики
+                        </div>
+                        <div style="font-weight: 800; font-size: 1rem;">
+                            🌳 Этого хватит, чтобы вырастить целый лес из <strong><span id="calc-trees-result">54</span> могучих дубов</strong>!
+                        </div>
+                        <div class="stat-pill" style="background: var(--gold-grad); color: #270D02; text-align:center;">
+                            🏅 Почётный титул: <span id="calc-title-result">Хранитель Плодородия</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             ВКЛАДКА 5: АРКАДНАЯ МИНИ-ИГРА «ЛОВЕЦ ЗОЛОТЫХ КУЧЕК»
+             ================================================================== -->
+        <section id="tab-arcade" class="tab-panel">
+            <div class="neo-card p-24" style="text-align: center;">
+                <div class="section-badge">🕹️ Ретро-Аркада</div>
+                <h2 class="section-title">Ловец Золотых Кучек</h2>
+                <p style="color: var(--text-muted); font-weight: 700; max-width: 620px; margin: 0 auto 14px;">
+                    Управляй Золотым Унитазом (мышкой, пальцем по экрану или стрелками ⬅️ ➡️)! Лови <strong>💩 (+10)</strong>, <strong>👑💩 (+50)</strong> и <strong>🧻 (+30)</strong>, но уворачивайся от злых вантузов <strong>🪠</strong> и бомб <strong>💣</strong>!
+                </p>
+
+                <div class="flex-wrap-gap" style="justify-content: center; margin-bottom: 14px;">
+                    <div class="stat-pill">🏆 Счёт: <span id="arcade-score">0</span></div>
+                    <div class="stat-pill">🥇 Рекорд: <span id="arcade-best">0</span></div>
+                    <div class="stat-pill">❤️ Жизни: <span id="arcade-lives">❤️❤️❤️</span></div>
+                    <button id="btn-start-arcade" class="neo-btn btn-lime">▶️ Начать игру</button>
+                </div>
+
+                <canvas id="arcade-canvas" width="680" height="400"></canvas>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             ВКЛАДКА 6: ЭНЦИКЛОПЕДИЯ ФАКТОВ И ЦИТАТ
+             ================================================================== -->
+        <section id="tab-wiki" class="tab-panel">
+            <div class="neo-card p-24">
+                <div class="section-badge">📚 Золотой фонд знаний</div>
+                <h2 class="section-title">Энциклопедия Удивительных Фактов и Цитат</h2>
+
+                <!-- Фильтр категорий -->
+                <div class="flex-wrap-gap mb-18" id="wiki-categories">
+                    <button class="skin-chip selected" data-cat="all">🌟 Все категории</button>
+                    <button class="skin-chip" data-cat="nature">🐾 Животный мир</button>
+                    <button class="skin-chip" data-cat="science">🔬 Наука и природа</button>
+                    <button class="skin-chip" data-cat="space">🚀 Космос</button>
+                    <button class="skin-chip" data-cat="history">🏛️ История и культура</button>
+                </div>
+
+                <div class="neo-card-alt p-24" style="text-align: center; min-height: 210px; display:flex; flex-direction:column; justify-content:center; align-items:center;">
+                    <div id="wiki-cat-badge" class="section-badge">🐾 Животный мир</div>
+                    <p id="wiki-fact-text" style="font-size: clamp(1.1rem, 2.2vw, 1.4rem); font-weight: 900; max-width: 760px; line-height: 1.45; margin: 8px 0;">
+                        У вомбатов какашки имеют форму аккуратных кубиков! Это единственный известный вид на Земле, способный на такую геометрическую точность.
+                    </p>
+                    <div id="wiki-fact-source" style="font-size: 0.85rem; font-weight: 800; color: var(--text-muted); font-style: italic;">
+                        — Австралийский Институт Кубической Биологии
+                    </div>
+
+                    <div class="flex-wrap-gap mt-14" style="justify-content: center;">
+                        <button id="btn-wow-vote" class="neo-btn btn-pink">
+                            🤯 Ого, вот это да! (<span id="wow-count">142</span>)
+                        </button>
+                        <button id="btn-next-wiki" class="neo-btn btn-gold">
+                            🎲 Случайный шедевр
+                        </button>
+                        <button id="btn-copy-wiki" class="neo-btn btn-cyan">
+                            📋 Скопировать факт
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==========================================================================
+         JAVASCRIPT: ДВИЖОК ЗВУКА, ФИЗИКА, SVG-СТУДИЯ, RPG-КЛИКЕР, ЛАБОРАТОРИЯ, АРКАДА
+         ========================================================================== -->
+    <script>
+    (() => {
+        'use strict';
+
+        /* ----------------------------------------------------------------------
+           1. УТИЛИТЫ И УВЕДОМЛЕНИЯ (TOASTS)
+           ---------------------------------------------------------------------- */
+        function showToast(text) {
+            const stack = document.getElementById('toast-stack');
+            const item = document.createElement('div');
+            item.className = 'toast-msg';
+            item.textContent = text;
+            stack.appendChild(item);
+            setTimeout(() => {
+                item.style.opacity = '0';
+                item.style.transform = 'translateY(10px)';
+                item.style.transition = 'all 0.25s ease';
+                setTimeout(() => item.remove(), 260);
+            }, 3000);
+        }
+
+        function triggerScreenShake() {
+            const mainEl = document.getElementById('app-main');
+            mainEl.classList.remove('shake-active');
+            void mainEl.offsetWidth;
+            mainEl.classList.add('shake-active');
+        }
+
+        function formatNum(n) {
+            if (n >= 1e9) return (n / 1e9).toFixed(2) + ' млрд';
+            if (n >= 1e6) return (n / 1e6).toFixed(2) + ' млн';
+            return Math.floor(n).toLocaleString('ru-RU');
+        }
+
+        /* ----------------------------------------------------------------------
+           2. ПРОДВИНУТЫЙ WEB AUDIO API СИНТЕЗАТОР (4 ПРЕСЕТА)
+           ---------------------------------------------------------------------- */
+        class SoundSynth {
+            constructor() {
+                this.enabled = true;
+                this.preset = 'classic'; // classic | laser | royal | retro
+                this.ctx = null;
+            }
+
+            ensureContext() {
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (AudioCtx) this.ctx = new AudioCtx();
+                }
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            playAction(pitch = 1) {
+                if (!this.enabled) return;
+                this.ensureContext();
+                if (!this.ctx) return;
+
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+
+                if (this.preset === 'classic') {
+                    // Сочный мультяшный "Бульк!"
+                    osc.type = 'sine';
+                    const f = (165 + Math.random() * 60) * pitch;
+                    osc.frequency.setValueAtTime(f, now);
+                    osc.frequency.exponentialRampToValueAtTime(f * 2.9, now + 0.14);
+                    gain.gain.setValueAtTime(0.01, now);
+                    gain.gain.linearRampToValueAtTime(0.28, now + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.17);
+                } else if (this.preset === 'laser') {
+                    // Космический лазер-пук
+                    osc.type = 'sawtooth';
+                    const f = 520 * pitch;
+                    osc.frequency.setValueAtTime(f, now);
+                    osc.frequency.exponentialRampToValueAtTime(65, now + 0.22);
+                    gain.gain.setValueAtTime(0.22, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.23);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.24);
+                } else if (this.preset === 'royal') {
+                    // Королевский фанфарный аккорд
+                    const freqs = [392 * pitch, 493.88 * pitch, 587.33 * pitch];
+                    freqs.forEach((fr, idx) => {
+                        const o = this.ctx.createOscillator();
+                        const g = this.ctx.createGain();
+                        o.type = 'triangle';
+                        o.frequency.setValueAtTime(fr, now + idx * 0.03);
+                        g.gain.setValueAtTime(0.14, now + idx * 0.03);
+                        g.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+                        o.connect(g);
+                        g.connect(this.ctx.destination);
+                        o.start(now + idx * 0.03);
+                        o.stop(now + 0.27);
+                    });
+                } else if (this.preset === 'retro') {
+                    // Ретро 8-бит прыжок
+                    osc.type = 'square';
+                    const f = 220 * pitch;
+                    osc.frequency.setValueAtTime(f, now);
+                    osc.frequency.setValueAtTime(f * 1.5, now + 0.05);
+                    osc.frequency.setValueAtTime(f * 2.0, now + 0.10);
+                    gain.gain.setValueAtTime(0.14, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.17);
+                }
+            }
+
+            playFanfare() {
+                if (!this.enabled) return;
+                this.ensureContext();
+                if (!this.ctx) return;
+
+                const notes = [523.25, 659.25, 783.99, 1046.5];
+                notes.forEach((freq, i) => {
+                    const t = this.ctx.currentTime + i * 0.06;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, t);
+                    gain.gain.setValueAtTime(0.18, t);
+                    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(t);
+                    osc.stop(t + 0.3);
+                });
+            }
+
+            playFlush() {
+                if (!this.enabled) return;
+                this.ensureContext();
+                if (!this.ctx) return;
+
+                const now = this.ctx.currentTime;
+                const duration = 1.15;
+                // Генерация белого шума для звука бурлящей воды
+                const bufferSize = this.ctx.sampleRate * duration;
+                const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = Math.random() * 2 - 1;
+                }
+
+                const noise = this.ctx.createBufferSource();
+                noise.buffer = buffer;
+
+                const filter = this.ctx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.setValueAtTime(900, now);
+                filter.frequency.exponentialRampToValueAtTime(220, now + duration);
+                filter.Q.value = 3.5;
+
+                const gain = this.ctx.createGain();
+                gain.gain.setValueAtTime(0.01, now);
+                gain.gain.linearRampToValueAtTime(0.32, now + 0.15);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+                noise.connect(filter);
+                filter.connect(gain);
+                gain.connect(this.ctx.destination);
+                noise.start(now);
+            }
+
+            playUpgradeSound(tier = 1) {
+                if (!this.enabled) return;
+                this.ensureContext();
+                if (!this.ctx) return;
+
+                const now = this.ctx.currentTime;
+                const base = tier === 3 ? 587.33 : (tier === 2 ? 440 : 349.23);
+                [base, base * 1.25, base * 1.5, base * 2].forEach((freq, idx) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = tier === 3 ? 'sawtooth' : 'triangle';
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.045);
+                    gain.gain.setValueAtTime(0.14, now + idx * 0.045);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.045 + 0.22);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now + idx * 0.045);
+                    osc.stop(now + idx * 0.045 + 0.23);
+                });
+            }
+
+            playSkillBoost() {
+                if (!this.enabled) return;
+                this.ensureContext();
+                if (!this.ctx) return;
+
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(180, now);
+                osc.frequency.exponentialRampToValueAtTime(980, now + 0.38);
+                gain.gain.setValueAtTime(0.22, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.43);
+            }
+        }
+
+        const synth = new SoundSynth();
+
+        // Управление темой и звуком в шапке
+        document.getElementById('sound-preset-select').addEventListener('change', (e) => {
+            synth.preset = e.target.value;
+            synth.playAction(1.15);
+        });
+
+        document.getElementById('sound-toggle-btn').addEventListener('click', () => {
+            synth.enabled = !synth.enabled;
+            document.getElementById('sound-status-icon').textContent = synth.enabled ? '🔊' : '🔇';
+            if (synth.enabled) synth.playAction(1.2);
+        });
+
+        const themeBtn = document.getElementById('theme-toggle-btn');
+        themeBtn.addEventListener('click', () => {
+            const isDark = document.body.classList.toggle('dark-theme');
+            document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
+            document.getElementById('theme-label').textContent = isDark ? 'Свет' : 'Неон';
+            synth.playAction(isDark ? 1.3 : 0.9);
+        });
+
+        /* ----------------------------------------------------------------------
+           3. НАВИГАЦИЯ ПО ВКЛАДКАМ
+           ---------------------------------------------------------------------- */
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const tabPanels = document.querySelectorAll('.tab-panel');
+
+        tabButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const target = btn.dataset.tab;
+                tabButtons.forEach(b => b.classList.remove('active'));
+                tabPanels.forEach(p => p.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById(`tab-${target}`).classList.add('active');
+                synth.playAction(1.05);
+            });
+        });
+
+        /* ----------------------------------------------------------------------
+           4. КАСТОМИЗАТОР ПЕРСОНАЖА «КАКА-БОСС СТУДИЯ» (SVG ГЕНЕРАТОР)
+           ---------------------------------------------------------------------- */
+        const bossConfig = {
+            body: 'classic',
+            eyes: 'anime',
+            hat: 'crown',
+            aura: 'flies'
+        };
+
+        function buildBossSVG(cfg = bossConfig) {
+            // Цвета тела в зависимости от выбранного стиля
+            const palettes = {
+                classic: { c1: '#78350F', c2: '#92400E', c3: '#B45309', hi: '#F59E0B' },
+                gold:    { c1: '#B45309', c2: '#F59E0B', c3: '#FDE047', hi: '#FFFFFF' },
+                cyber:   { c1: '#311042', c2: '#701A75', c3: '#D946EF', hi: '#22D3EE' },
+                wombat:  { c1: '#5C4033', c2: '#7C5846', c3: '#9C725C', hi: '#D6BCFA' },
+                icecream:{ c1: '#F472B6', c2: '#FBCFE8', c3: '#FFFBEB', hi: '#38BDF8' }
+            };
+            const p = palettes[cfg.body] || palettes.classic;
+
+            // Аура на заднем плане
+            let auraSVG = '';
+            if (cfg.aura === 'glow') {
+                auraSVG = `<circle cx="100" cy="112" r="78" fill="#FBBF24" opacity="0.32"/>
+                           <circle cx="100" cy="112" r="62" stroke="#F59E0B" stroke-width="4" stroke-dasharray="10 6" fill="none"/>`;
+            } else if (cfg.aura === 'rainbow') {
+                auraSVG = `<path d="M22 145 A78 78 0 0 1 178 145" stroke="#EF4444" stroke-width="7" fill="none"/>
+                           <path d="M29 145 A71 71 0 0 1 171 145" stroke="#FBBF24" stroke-width="7" fill="none"/>
+                           <path d="M36 145 A64 64 0 0 1 164 145" stroke="#22C55E" stroke-width="7" fill="none"/>
+                           <path d="M43 145 A57 57 0 0 1 157 145" stroke="#3B82F6" stroke-width="7" fill="none"/>`;
+            } else if (cfg.aura === 'fire') {
+                auraSVG = `<path d="M35 165 Q20 110 55 85 Q45 55 80 45 Q100 15 120 45 Q155 55 145 85 Q180 110 165 165 Z" fill="#F97316" opacity="0.45"/>`;
+            } else if (cfg.aura === 'flies') {
+                auraSVG = `<g fill="#3E1504">
+                    <circle cx="34" cy="78" r="4"/><ellipse cx="30" cy="74" rx="4" ry="2" fill="#FFF" stroke="#3E1504" stroke-width="1"/>
+                    <circle cx="168" cy="92" r="4"/><ellipse cx="172" cy="88" rx="4" ry="2" fill="#FFF" stroke="#3E1504" stroke-width="1"/>
+                    <path d="M24 95 Q32 85 40 92" stroke="#78350F" stroke-width="2" stroke-dasharray="3 3" fill="none"/>
+                </g>`;
+            }
+
+            // Тело (классические ярусы или кубик вомбата)
+            let bodySVG = '';
+            if (cfg.body === 'wombat') {
+                bodySVG = `
+                    <rect x="44" y="64" width="112" height="112" rx="22" fill="${p.c2}" stroke="#3E1504" stroke-width="6"/>
+                    <path d="M44 135 L156 135 L156 154 Q156 176 134 176 L66 176 Q44 176 44 154 Z" fill="${p.c1}"/>
+                    <path d="M58 78 L92 78" stroke="${p.hi}" stroke-width="5" stroke-linecap="round"/>
+                `;
+            } else {
+                bodySVG = `
+                    <path d="M32 152 C22 152, 18 176, 44 178 L156 178 C182 176, 178 152, 168 152 C175 134, 160 122, 144 122 L56 122 C40 122, 25 134, 32 152 Z" fill="${p.c1}" stroke="#3E1504" stroke-width="6" stroke-linejoin="round"/>
+                    <path d="M48 124 C36 124, 34 95, 58 93 L142 93 C166 95, 164 124, 152 124 Z" fill="${p.c2}" stroke="#3E1504" stroke-width="6" stroke-linejoin="round"/>
+                    <path d="M64 93 C54 93, 58 66, 82 64 C92 63, 96 50, 92 42 C108 43, 124 56, 124 70 C138 72, 144 93, 136 93 Z" fill="${p.c3}" stroke="#3E1504" stroke-width="6" stroke-linejoin="round"/>
+                    <path d="M44 148 C44 139, 52 135, 62 135" stroke="${p.hi}" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M60 112 C60 105, 66 102, 74 102" stroke="${p.hi}" stroke-width="5" stroke-linecap="round"/>
+                `;
+            }
+
+            // Глаза и рот
+            let faceSVG = '';
+            if (cfg.eyes === 'anime') {
+                faceSVG = `
+                    <circle cx="80" cy="128" r="14" fill="#FFF" stroke="#3E1504" stroke-width="4"/>
+                    <circle cx="120" cy="128" r="14" fill="#FFF" stroke="#3E1504" stroke-width="4"/>
+                    <circle cx="82" cy="128" r="7" fill="#3E1504"/>
+                    <circle cx="118" cy="128" r="7" fill="#3E1504"/>
+                    <circle cx="85" cy="124" r="3" fill="#FFF"/>
+                    <circle cx="121" cy="124" r="3" fill="#FFF"/>
+                    <path d="M84 150 Q100 166 116 150" fill="#EF4444" stroke="#3E1504" stroke-width="4" stroke-linecap="round"/>
+                `;
+            } else if (cfg.eyes === 'angry') {
+                faceSVG = `
+                    <circle cx="80" cy="130" r="13" fill="#FFF" stroke="#3E1504" stroke-width="4"/>
+                    <circle cx="120" cy="130" r="13" fill="#FFF" stroke="#3E1504" stroke-width="4"/>
+                    <circle cx="82" cy="131" r="5" fill="#DC2626"/>
+                    <circle cx="118" cy="131" r="5" fill="#DC2626"/>
+                    <path d="M64 114 L92 124 M136 114 L108 124" stroke="#3E1504" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M84 158 Q100 144 116 158" stroke="#3E1504" stroke-width="5" fill="none" stroke-linecap="round"/>
+                `;
+            } else if (cfg.eyes === 'laser') {
+                faceSVG = `
+                    <circle cx="80" cy="128" r="13" fill="#EF4444" stroke="#3E1504" stroke-width="4"/>
+                    <circle cx="120" cy="128" r="13" fill="#EF4444" stroke="#3E1504" stroke-width="4"/>
+                    <line x1="80" y1="128" x2="18" y2="148" stroke="#EF4444" stroke-width="6" stroke-linecap="round"/>
+                    <line x1="120" y1="128" x2="182" y2="148" stroke="#EF4444" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M84 152 L116 152" stroke="#3E1504" stroke-width="5" stroke-linecap="round"/>
+                `;
+            } else if (cfg.eyes === 'thug') {
+                faceSVG = `
+                    <rect x="60" y="118" width="36" height="18" rx="3" fill="#111827" stroke="#3E1504" stroke-width="3"/>
+                    <rect x="104" y="118" width="36" height="18" rx="3" fill="#111827" stroke="#3E1504" stroke-width="3"/>
+                    <line x1="96" y1="124" x2="104" y2="124" stroke="#111827" stroke-width="5"/>
+                    <line x1="66" y1="122" x2="74" y2="130" stroke="#FFF" stroke-width="2.5"/>
+                    <line x1="110" y1="122" x2="118" y2="130" stroke="#FFF" stroke-width="2.5"/>
+                    <path d="M86 152 Q102 160 116 148" stroke="#3E1504" stroke-width="4" fill="none" stroke-linecap="round"/>
+                `;
+            } else if (cfg.eyes === 'hearts') {
+                faceSVG = `
+                    <path d="M80 138 C65 126, 68 114, 80 122 C92 114, 95 126, 80 138 Z" fill="#EC4899" stroke="#3E1504" stroke-width="3"/>
+                    <path d="M120 138 C105 126, 108 114, 120 122 C132 114, 135 126, 120 138 Z" fill="#EC4899" stroke="#3E1504" stroke-width="3"/>
+                    <path d="M84 150 Q100 166 116 150" fill="#EC4899" stroke="#3E1504" stroke-width="4" stroke-linecap="round"/>
+                `;
+            }
+
+            // Головной убор
+            let hatSVG = '';
+            if (cfg.hat === 'crown') {
+                hatSVG = `
+                    <path d="M68 48 L78 24 L100 38 L122 24 L132 48 Z" fill="#FBBF24" stroke="#3E1504" stroke-width="5" stroke-linejoin="round"/>
+                    <circle cx="78" cy="22" r="4" fill="#EF4444" stroke="#3E1504" stroke-width="2"/>
+                    <circle cx="100" cy="18" r="5" fill="#22D3EE" stroke="#3E1504" stroke-width="2"/>
+                    <circle cx="122" cy="22" r="4" fill="#84CC16" stroke="#3E1504" stroke-width="2"/>
+                `;
+            } else if (cfg.hat === 'plunger') {
+                hatSVG = `
+                    <rect x="95" y="6" width="10" height="32" rx="4" fill="#D97706" stroke="#3E1504" stroke-width="4"/>
+                    <path d="M74 52 C74 34, 126 34, 126 52 Z" fill="#EF4444" stroke="#3E1504" stroke-width="5"/>
+                `;
+            } else if (cfg.hat === 'astro') {
+                hatSVG = `
+                    <circle cx="100" cy="115" r="76" stroke="#38BDF8" stroke-width="6" fill="rgba(186,230,253,0.18)"/>
+                    <path d="M52 72 A62 62 0 0 1 92 48" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" fill="none"/>
+                `;
+            } else if (cfg.hat === 'tophat') {
+                hatSVG = `
+                    <rect x="74" y="12" width="52" height="34" rx="4" fill="#1F2937" stroke="#3E1504" stroke-width="4"/>
+                    <rect x="74" y="36" width="52" height="8" fill="#EF4444"/>
+                    <rect x="58" y="44" width="84" height="10" rx="5" fill="#1F2937" stroke="#3E1504" stroke-width="4"/>
+                `;
+            }
+
+            return `<svg viewBox="0 0 200 200" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                ${auraSVG}
+                ${bodySVG}
+                ${faceSVG}
+                ${hatSVG}
+            </svg>`;
+        }
+
+        function refreshBossPreview() {
+            const svgStr = buildBossSVG(bossConfig);
+            document.getElementById('studio-preview-box').innerHTML = svgStr;
+        }
+
+        function syncClickerMascot() {
+            const svgStr = buildBossSVG(bossConfig);
+            document.getElementById('rpg-mascot-container').innerHTML = svgStr;
+            // Кэшируем картинку для физического холста
+            const img = new Image();
+            img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr);
+            customBossImage = img;
+        }
+
+        let customBossImage = null;
+        refreshBossPreview();
+        syncClickerMascot();
+
+        document.querySelectorAll('.studio-options').forEach(group => {
+            const category = group.dataset.category;
+            group.querySelectorAll('.studio-opt-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    group.querySelectorAll('.studio-opt-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    bossConfig[category] = btn.dataset.val;
+                    refreshBossPreview();
+                    synth.playAction(1.1);
+                });
+            });
+        });
+
+        document.getElementById('btn-random-boss').addEventListener('click', () => {
+            const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+            bossConfig.body = pick(['classic', 'gold', 'cyber', 'wombat', 'icecream']);
+            bossConfig.eyes = pick(['anime', 'angry', 'laser', 'thug', 'hearts']);
+            bossConfig.hat = pick(['crown', 'plunger', 'astro', 'tophat', 'none']);
+            bossConfig.aura = pick(['flies', 'glow', 'rainbow', 'fire']);
+
+            document.querySelectorAll('.studio-options').forEach(group => {
+                const cat = group.dataset.category;
+                group.querySelectorAll('.studio-opt-btn').forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.val === bossConfig[cat]);
+                });
+            });
+            refreshBossPreview();
+            synth.playFanfare();
+        });
+
+        document.getElementById('btn-apply-boss').addEventListener('click', () => {
+            syncClickerMascot();
+            synth.playFanfare();
+            showToast('👑 Кака-Босс установлен талисманом кликера и песочницы!');
+        });
+
+        /* ----------------------------------------------------------------------
+           5. ЖИВАЯ ФИЗИЧЕСКАЯ ПЕСОЧНИЦА + ВОДОВОРОТ МЕГА-СМЫВА + КОМБО
+           ---------------------------------------------------------------------- */
+        const physCanvas = document.getElementById('physics-canvas');
+        const pCtx = physCanvas.getContext('2d');
+        let projectiles = [];
+        let waterDrops = [];
+        let selectedSkin = 'classic';
+        let zeroGravity = false;
+        let vortexActive = false;
+        let vortexTimer = 0;
+
+        let comboCount = 0;
+        let maxCombo = 1;
+        let totalSpawned = 0;
+        let comboResetTimer = null;
+
+        function resizePhysCanvas() {
+            physCanvas.width = window.innerWidth;
+            physCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizePhysCanvas);
+        resizePhysCanvas();
+
+        const skinEmojis = {
+            classic: '💩',
+            gold: '👑',
+            comet: '☄️',
+            unicorn: '🦄',
+            wombat: '🟫'
+        };
+
+        class PhysEntity {
+            constructor(x, y, skin) {
+                this.x = x;
+                this.y = y;
+                this.vx = (Math.random() - 0.5) * 16;
+                this.vy = -7 - Math.random() * 11;
+                this.radius = 22 + Math.random() * 12;
+                this.angle = (Math.random() - 0.5) * 0.6;
+                this.vAngle = (Math.random() - 0.5) * 0.18;
+                this.skin = skin;
+                this.age = 0;
+                this.maxAge = 460;
+            }
+
+            update(cx, cy) {
+                this.age++;
+
+                if (vortexActive) {
+                    // Центростремительная сила водоворота к центру экрана
+                    const dx = cx - this.x;
+                    const dy = cy - this.y;
+                    const dist = Math.max(10, Math.hypot(dx, dy));
+                    const pull = 2.6;
+                    // Касательное ускорение для закручивания по спирали
+                    this.vx += (dx / dist) * pull - (dy / dist) * 1.9;
+                    this.vy += (dy / dist) * pull + (dx / dist) * 1.9;
+                    this.vx *= 0.92;
+                    this.vy *= 0.92;
+                    this.vAngle = 0.35;
+                    if (dist < 42) {
+                        this.age = this.maxAge; // Засосало в портал!
+                    }
+                } else {
+                    if (!zeroGravity) {
+                        this.vy += 0.62;
+                    } else {
+                        this.vx *= 0.995;
+                        this.vy *= 0.995;
+                    }
+
+                    // Отскок от границ экрана
+                    if (this.y + this.radius > physCanvas.height) {
+                        this.y = physCanvas.height - this.radius;
+                        this.vy *= -0.72;
+                        this.vx *= 0.93;
+                        this.vAngle *= 0.85;
+                    } else if (this.y - this.radius < 0) {
+                        this.y = this.radius;
+                        this.vy *= -0.75;
+                    }
+
+                    if (this.x - this.radius < 0) {
+                        this.x = this.radius;
+                        this.vx *= -0.78;
+                    } else if (this.x + this.radius > physCanvas.width) {
+                        this.x = physCanvas.width - this.radius;
+                        this.vx *= -0.78;
+                    }
+                }
+
+                this.x += this.vx;
+                this.y += this.vy;
+                this.angle += this.vAngle;
+            }
+
+            draw(ctx) {
+                const alpha = this.age > this.maxAge - 40 ? Math.max(0, (this.maxAge - this.age) / 40) : 1;
+                ctx.save();
+                ctx.globalAlpha = alpha;
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.angle);
+
+                if (this.skin === 'custom' && customBossImage && customBossImage.complete) {
+                    const s = this.radius * 2.3;
+                    ctx.drawImage(customBossImage, -s / 2, -s / 2, s, s);
+                } else {
+                    ctx.font = `${Math.round(this.radius * 1.9)}px "Apple Color Emoji", "Segoe UI Emoji", sans-serif`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    if (this.skin === 'gold') {
+                        ctx.beginPath();
+                        ctx.arc(0, 0, this.radius * 1.15, 0, Math.PI * 2);
+                        ctx.fillStyle = 'rgba(251, 191, 36, 0.35)';
+                        ctx.fill();
+                        ctx.fillText('💩', 0, 4);
+                        ctx.font = `${Math.round(this.radius * 1.1)}px sans-serif`;
+                        ctx.fillText('👑', 0, -this.radius * 0.85);
+                    } else if (this.skin === 'comet') {
+                        ctx.fillText('☄️', -6, -6);
+                        ctx.fillText('💩', 4, 4);
+                    } else if (this.skin === 'unicorn') {
+                        ctx.fillText('🌈', 0, -8);
+                        ctx.fillText('💩', 0, 6);
+                    } else {
+                        ctx.fillText(skinEmojis[this.skin] || '💩', 0, 0);
+                    }
+                }
+                ctx.restore();
+            }
+        }
+
+        function registerCombo() {
+            comboCount++;
+            if (comboCount > maxCombo) {
+                maxCombo = comboCount;
+                document.getElementById('max-combo-stat').textContent = maxCombo;
+            }
+            const pill = document.getElementById('combo-indicator');
+            if (comboCount >= 2) {
+                pill.textContent = `🔥 КОМБО x${comboCount}!`;
+                pill.classList.add('visible');
+                if (comboCount % 5 === 0) {
+                    triggerScreenShake();
+                }
+            }
+            clearTimeout(comboResetTimer);
+            comboResetTimer = setTimeout(() => {
+                comboCount = 0;
+                pill.classList.remove('visible');
+            }, 1100);
+        }
+
+        function spawnSandboxItem(x, y, playSound = true) {
+            if (projectiles.length > 65) projectiles.shift();
+            projectiles.push(new PhysEntity(x, y, selectedSkin));
+            totalSpawned++;
+            document.getElementById('total-spawned-stat').textContent = totalSpawned;
+            document.getElementById('sandbox-count').textContent = projectiles.length;
+            registerCombo();
+            if (playSound) synth.playAction(0.85 + Math.random() * 0.35);
+        }
+
+        // Столкновения между шарами
+        function resolveCollisions() {
+            if (vortexActive) return;
+            for (let i = 0; i < projectiles.length; i++) {
+                for (let j = i + 1; j < projectiles.length; j++) {
+                    const a = projectiles[i];
+                    const b = projectiles[j];
+                    const dx = b.x - a.x;
+                    const dy = b.y - a.y;
+                    const dist = Math.hypot(dx, dy);
+                    const minDist = a.radius + b.radius;
+                    if (dist > 0 && dist < minDist) {
+                        const overlap = (minDist - dist) * 0.5;
+                        const nx = dx / dist;
+                        const ny = dy / dist;
+                        a.x -= nx * overlap;
+                        a.y -= ny * overlap;
+                        b.x += nx * overlap;
+                        b.y += ny * overlap;
+
+                        const dvx = b.vx - a.vx;
+                        const dvy = b.vy - a.vy;
+                        const dot = dvx * nx + dvy * ny;
+                        if (dot < 0) {
+                            const impulse = dot * 0.85;
+                            a.vx += impulse * nx;
+                            a.vy += impulse * ny;
+                            b.vx -= impulse * nx;
+                            b.vy -= impulse * ny;
+                        }
+                    }
+                }
+            }
+        }
+
+        function animateSandbox() {
+            pCtx.clearRect(0, 0, physCanvas.width, physCanvas.height);
+            const cx = physCanvas.width / 2;
+            const cy = physCanvas.height / 2;
+
+            // Рисуем гигантский водоворот при активном МЕГА-СМЫВЕ
+            if (vortexActive) {
+                vortexTimer--;
+                pCtx.save();
+                pCtx.translate(cx, cy);
+                pCtx.rotate(vortexTimer * 0.18);
+                for (let r = 180; r > 20; r -= 32) {
+                    pCtx.beginPath();
+                    pCtx.arc(0, 0, r, 0, Math.PI * 1.55);
+                    pCtx.strokeStyle = r % 64 === 0 ? 'rgba(34, 211, 238, 0.55)' : 'rgba(59, 130, 246, 0.45)';
+                    pCtx.lineWidth = 10;
+                    pCtx.lineCap = 'round';
+                    pCtx.stroke();
+                }
+                pCtx.restore();
+
+                // Брызги воды
+                if (Math.random() < 0.6) {
+                    const ang = Math.random() * Math.PI * 2;
+                    const dist = 40 + Math.random() * 140;
+                    waterDrops.push({
+                        x: cx + Math.cos(ang) * dist,
+                        y: cy + Math.sin(ang) * dist,
+                        vx: (Math.random() - 0.5) * 6,
+                        vy: (Math.random() - 0.5) * 6,
+                        life: 25
+                    });
+                }
+
+                if (vortexTimer <= 0) {
+                    vortexActive = false;
+                }
+            }
+
+            // Отрисовка капель воды
+            for (let i = waterDrops.length - 1; i >= 0; i--) {
+                const d = waterDrops[i];
+                d.x += d.vx;
+                d.y += d.vy;
+                d.life--;
+                pCtx.beginPath();
+                pCtx.arc(d.x, d.y, 5, 0, Math.PI * 2);
+                pCtx.fillStyle = `rgba(34, 211, 238, ${d.life / 25})`;
+                pCtx.fill();
+                if (d.life <= 0) waterDrops.splice(i, 1);
+            }
+
+            resolveCollisions();
+
+            for (let i = projectiles.length - 1; i >= 0; i--) {
+                const p = projectiles[i];
+                p.update(cx, cy);
+                p.draw(pCtx);
+                if (p.age >= p.maxAge) {
+                    projectiles.splice(i, 1);
+                    document.getElementById('sandbox-count').textContent = projectiles.length;
+                }
+            }
+
+            requestAnimationFrame(animateSandbox);
+        }
+        animateSandbox();
+
+        // Кнопки управления песочницей
+        document.querySelectorAll('#projectile-skins .skin-chip').forEach(chip => {
+            chip.addEventListener('click', () => {
+                document.querySelectorAll('#projectile-skins .skin-chip').forEach(c => c.classList.remove('selected'));
+                chip.classList.add('selected');
+                selectedSkin = chip.dataset.skin;
+                synth.playAction(1.1);
+            });
+        });
+
+        document.getElementById('btn-throw-one').addEventListener('click', (e) => {
+            const rect = e.currentTarget.getBoundingClientRect();
+            spawnSandboxItem(rect.left + rect.width / 2, rect.top - 10, true);
+        });
+
+        document.getElementById('btn-meteor-shower').addEventListener('click', () => {
+            synth.playFanfare();
+            triggerScreenShake();
+            for (let i = 0; i < 16; i++) {
+                setTimeout(() => {
+                    spawnSandboxItem(60 + Math.random() * (window.innerWidth - 120), 40, i % 3 === 0);
+                }, i * 65);
+            }
+        });
+
+        document.getElementById('btn-zero-g').addEventListener('click', () => {
+            zeroGravity = !zeroGravity;
+            document.getElementById('zero-g-state').textContent = zeroGravity ? 'ВКЛ' : 'ВЫКЛ';
+            if (zeroGravity) {
+                projectiles.forEach(p => { p.vy -= 5; });
+            }
+            synth.playAction(zeroGravity ? 1.4 : 0.8);
+            showToast(zeroGravity ? '🚀 Невесомость включена! Экспонаты парят!' : '🌍 Гравитация возвращена в норму!');
+        });
+
+        document.getElementById('btn-mega-flush').addEventListener('click', () => {
+            vortexActive = true;
+            vortexTimer = 85;
+            synth.playFlush();
+            triggerScreenShake();
+            showToast('🌊🚽 МЕГА-СМЫВ АКТИВИРОВАН! Все в водоворот!');
+        });
+
+        document.getElementById('toilet-portal-svg').addEventListener('click', (e) => {
+            const rect = e.currentTarget.getBoundingClientRect();
+            for (let i = 0; i < 5; i++) {
+                spawnSandboxItem(rect.left + rect.width / 2, rect.top + rect.height / 2, i === 0);
+            }
+        });
+
+        // Клик по пустому фону запускает какашку
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('button, select, input, a, .neo-card, .tab-btn, #arcade-canvas')) return;
+            spawnSandboxItem(e.clientX, e.clientY, true);
+        });
+
+        /* ----------------------------------------------------------------------
+           6. ПОЛНОЦЕННАЯ RPG-КЛИКЕР ИГРА: 4 КАТЕГОРИИ УЛУЧШЕНИЙ, ВЕХИ И БУСТЫ
+           ---------------------------------------------------------------------- */
+        const RPG_STORAGE_KEY = 'fertilizer_empire_rpg_v3';
+
+        const RANKS = [
+            { name: 'Новичок с лопаткой', min: 0 },
+            { name: 'Бригадир Компоста', min: 500 },
+            { name: 'Барон Биогумуса', min: 4000 },
+            { name: 'Магистр Удобрений', min: 25000 },
+            { name: 'Король Золотого Рулона', min: 150000 },
+            { name: 'Повелитель Планетарной Органики', min: 1000000 },
+            { name: 'Император Галактического Перегноя', min: 10000000 }
+        ];
+
+        // 1. КАТЕГОРИЯ: ПРОИЗВОДСТВО (10 УНИКАЛЬНЫХ ЗДАНИЙ С ВЕХАМИ НА 10, 25, 50, 100 УРОВНЯХ)
+        const BUILDINGS = [
+            { id: 'compost', name: 'Компостная куча', icon: '🌿', desc: 'Базовая органика для начинающих садоводов', baseCost: 15, mult: 1.15, cps: 1 },
+            { id: 'worms', name: 'Ферма дождевых червей', icon: '🪱', desc: 'Трудолюбивые червячки рыхлят биогумус', baseCost: 100, mult: 1.15, cps: 6 },
+            { id: 'scarab', name: 'Артель жуков-скарабеев', icon: '🪲', desc: 'Древнеегипетская логистика идеальных шаров', baseCost: 650, mult: 1.15, cps: 32 },
+            { id: 'wombats', name: 'Заповедник вомбатов', icon: '🟫', desc: 'Штампует премиальные кубики 24/7', baseCost: 3800, mult: 1.15, cps: 165 },
+            { id: 'biogas', name: 'Биогазовая электростанция', icon: '🏭', desc: 'Экологичная энергия и чистый перегной', baseCost: 22000, mult: 1.15, cps: 820 },
+            { id: 'aqua', name: 'Аква-очистной комплекс', icon: '🌊', desc: 'Гидротурбины глубокой переработки', baseCost: 130000, mult: 1.15, cps: 4200 },
+            { id: 'nano', name: 'Нано-ферментатор', icon: '🔬', desc: 'Бактерии-мутанты ускоряют синтез в 100 раз', baseCost: 780000, mult: 1.15, cps: 21500 },
+            { id: 'orbital', name: 'Орбитальный биореактор', icon: '🛰️', desc: 'Синтез удобрений в условиях невесомости', baseCost: 4800000, mult: 1.15, cps: 112000 },
+            { id: 'terraform', name: 'Терраформер Марса', icon: '🪐', desc: 'Превращает красную пустыню в цветущий сад', baseCost: 30000000, mult: 1.15, cps: 590000 },
+            { id: 'quantum', name: 'Квантовый расщепитель материи', icon: '⚛️', desc: 'Сжимает атомы вселенной в элитный чернозём', baseCost: 200000000, mult: 1.15, cps: 3200000 }
+        ];
+
+        const MILESTONES = [10, 25, 50, 100];
+
+        // 2. КАТЕГОРИЯ: УСИЛИТЕЛИ И ИНСТРУМЕНТЫ (АПГРЕЙДЫ КЛИКА, КРИТА И ЗДАНИЙ)
+        const BOOSTERS = [
+            { id: 'b_shovel', name: 'Алмазная лопата', icon: '⛏️', desc: 'Усиливает базовый клик (+5 за уровень)', baseCost: 50, mult: 1.65, maxLvl: 50, type: 'flatClick', val: 5 },
+            { id: 'b_plunger', name: 'Титановый вантуз', icon: '🪠', desc: 'Добавляет +3% от вашего GPS в каждый клик!', baseCost: 500, mult: 2.2, maxLvl: 20, type: 'gpsToClick', val: 0.03 },
+            { id: 'b_brush', name: 'Золотой ершик', icon: '🪥', desc: '+4% к шансу крита и +1x к множителю крита', baseCost: 1200, mult: 2.4, maxLvl: 15, type: 'critBoost', val: 0.04 },
+            { id: 'b_compost2', name: 'Турбо-аэрация куч', icon: '💨', desc: 'Удваивает (x2) доход всех Компостных куч', baseCost: 400, mult: 4.5, maxLvl: 5, type: 'bldMult', target: 'compost', reqBld: 5 },
+            { id: 'b_worms2', name: 'Турбо-черви Протеин+', icon: '🧬', desc: 'Удваивает (x2) доход Ферм дождевых червей', baseCost: 2500, mult: 4.5, maxLvl: 5, type: 'bldMult', target: 'worms', reqBld: 5 },
+            { id: 'b_scarab2', name: 'Реактивные скарабеи', icon: '🚀', desc: 'Удваивает (x2) доход Артелей жуков-скарабеев', baseCost: 15000, mult: 4.8, maxLvl: 5, type: 'bldMult', target: 'scarab', reqBld: 5 },
+            { id: 'b_wombats2', name: 'Лазерный нивелир вомбатов', icon: '📐', desc: 'Удваивает (x2) доход Заповедников вомбатов', baseCost: 85000, mult: 5.0, maxLvl: 5, type: 'bldMult', target: 'wombats', reqBld: 5 },
+            { id: 'b_biogas2', name: 'Холодный термояд биогаза', icon: '⚡', desc: 'Удваивает (x2) доход Биогазовых станций', baseCost: 480000, mult: 5.2, maxLvl: 5, type: 'bldMult', target: 'biogas', reqBld: 5 },
+            { id: 'b_high2', name: 'Гиперпространственный катализ', icon: '🌌', desc: 'Удваивает (x2) доход всех космических и квантовых зданий', baseCost: 12000000, mult: 5.5, maxLvl: 5, type: 'highBldMult', reqBld: 1 }
+        ];
+
+        // 3. КАТЕГОРИЯ: ЛАБОРАТОРИЯ МУТАЦИЙ (ДРЕВО ИССЛЕДОВАНИЙ ЗА БИО-КРИСТАЛЛЫ И ПЕРЕГНОЙ)
+        const MUTATIONS = [
+            { id: 'm_robomouse', name: 'Авто-кликер «Робо-муха»', icon: '🤖', desc: 'Автоматически кликает по Кака-Боссу 3 раза в секунду!', costPoop: 1500, costCrystals: 2, req: null },
+            { id: 'm_double', name: 'Ген Двойного Урожая', icon: '🍀', desc: '25% шанс получить двойной перегной при каждом клике', costPoop: 8000, costCrystals: 5, req: 'm_robomouse' },
+            { id: 'm_magnet', name: 'Магнит Комбо и Песочницы', icon: '🧲', desc: 'Каждый снаряд в физической песочнице даёт +5% к GPS (до +100%)', costPoop: 35000, costCrystals: 10, req: 'm_double' },
+            { id: 'm_cooldown', name: 'Крио-охлаждение реактора', icon: '❄️', desc: 'Перезарядка всех активных навыков ускоряется на 35%', costPoop: 150000, costCrystals: 18, req: 'm_magnet' },
+            { id: 'm_crystal_mine', name: 'Кристаллический синтез', icon: '💎', desc: 'Каждые 100 кликов и каждая Золотая муха приносят +3 Био-кристалла', costPoop: 600000, costCrystals: 28, req: 'm_cooldown' },
+            { id: 'm_singularity', name: 'Сингулярность Плодородия', icon: '👑', desc: 'Умножает весь общий доход империи (клик и GPS) в 3 раза!', costPoop: 3000000, costCrystals: 45, req: 'm_crystal_mine' }
+        ];
+
+        // 4. КАТЕГОРИЯ: УЛУЧШЕНИЯ ПРЕСТИЖА (ВЕЧНЫЙ МАГАЗИН ЗОЛОТЫХ РУЛОНОВ)
+        const PRESTIGE_SHOP = [
+            { id: 'p_start', name: 'Наследство Императора', icon: '💰', desc: 'После Великого Смыва вы сразу стартуете с +2 500 перегноя за уровень', baseCost: 1, mult: 2, maxLvl: 10 },
+            { id: 'p_mult', name: 'Платиновая бумага', icon: '📜', desc: 'Дополнительно увеличивает глобальный множитель дохода на +50% за уровень', baseCost: 2, mult: 2, maxLvl: 20 },
+            { id: 'p_flies', name: 'Феромон Золотой Мухи', icon: '🪰', desc: 'Золотые мухи прилетают в 2 раза чаще и дают x15 вместо x10!', baseCost: 3, mult: 3, maxLvl: 3 },
+            { id: 'p_arcade', name: 'Аркадный синергизатор', icon: '🕹️', desc: 'Ваш рекорд в аркаде навсегда усиливает GPS (+1% за каждые 10 очков рекорда)', baseCost: 2, mult: 2.5, maxLvl: 5 }
+        ];
+
+        const RPG_ACHIEVEMENTS = [
+            { id: 'c1', icon: '💩', title: 'Первый шлепок', check: s => s.totalClicks >= 1 },
+            { id: 'c100', icon: '👆', title: '100 кликов', check: s => s.totalClicks >= 100 },
+            { id: 'c500', icon: '⚡', title: '500 кликов', check: s => s.totalClicks >= 500 },
+            { id: 'e1k', icon: '🌱', title: '1 000 перегноя', check: s => s.lifetimeEarned >= 1000 },
+            { id: 'e50k', icon: '💰', title: '50 000 перегноя', check: s => s.lifetimeEarned >= 50000 },
+            { id: 'e1m', icon: '👑', title: 'Миллионер!', check: s => s.lifetimeEarned >= 1000000 },
+            { id: 'm10', icon: '🏅', title: 'Первая веха (10 ур.)', check: s => Object.values(s.buildings).some(v => v >= 10) },
+            { id: 'm25', icon: '🎖️', title: 'Мастер вехи (25 ур.)', check: s => Object.values(s.buildings).some(v => v >= 25) },
+            { id: 'u_quantum', icon: '⚛️', title: 'Квантовый властелин', check: s => (s.buildings.quantum || 0) >= 1 },
+            { id: 'mut3', icon: '🧬', title: 'Генетик (3 мутации)', check: s => s.mutations.length >= 3 },
+            { id: 'skill1', icon: '🔨', title: 'Мастер бустов', check: s => s.skillsUsed >= 1 },
+            { id: 'golden_catch', icon: '🪰', title: 'Ловец Золотой мухи', check: s => s.goldenCaught >= 1 },
+            { id: 'prestige1', icon: '🧻', title: 'Первое Перерождение', check: s => s.goldenRolls >= 1 },
+            { id: 'arcade100', icon: '🕹️', title: 'Мастер аркады (150+)', check: s => s.arcadeBest >= 150 }
+        ];
+
+        function getDefaultRpgState() {
+            return {
+                score: 0,
+                lifetimeEarned: 0,
+                totalClicks: 0,
+                bioCrystals: 3, // Стартовые кристаллы для знакомства с мутациями
+                goldenRolls: 0,
+                goldenCaught: 0,
+                arcadeBest: 0,
+                skillsUsed: 0,
+                buildings: {},
+                boosters: {},
+                mutations: [],
+                prestigeUpgrades: {},
+                unlockedAch: []
+            };
+        }
+
+        let rpg = loadRpgState();
+        let activeShopTab = 'buildings';
+        let bulkBuyMode = 1; // 1 | 10 | 'max'
+        let frenzyMultiplier = 1;
+        let frenzyTimeout = null;
+
+        // Состояние активных навыков (Бустов)
+        const activeSkills = {
+            press: { active: false, remain: 0, cd: 0, maxCd: 30, duration: 10 },
+            meteor: { active: false, remain: 0, cd: 0, maxCd: 45, duration: 0 },
+            rush: { active: false, remain: 0, cd: 0, maxCd: 40, duration: 12 }
+        };
+
+        function loadRpgState() {
+            try {
+                const raw = localStorage.getItem(RPG_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    return Object.assign(getDefaultRpgState(), parsed);
+                }
+            } catch (e) {}
+            return getDefaultRpgState();
+        }
+
+        function saveRpgState() {
+            try {
+                localStorage.setItem(RPG_STORAGE_KEY, JSON.stringify(rpg));
+            } catch (e) {}
+        }
+
+        // Расчёт множителя вех (Milestones на 10, 25, 50, 100 уровнях удваивают доход здания)
+        function getBuildingMilestoneMult(lvl) {
+            let mult = 1;
+            MILESTONES.forEach(m => {
+                if (lvl >= m) mult *= 2;
+            });
+            return mult;
+        }
+
+        function getGlobalMultiplier() {
+            let mult = 1 + (rpg.goldenRolls * 0.25);
+            // Вечный магазин: Платиновая бумага
+            mult += (rpg.prestigeUpgrades.p_mult || 0) * 0.50;
+            // Вечный магазин: Аркадный синергизатор
+            if ((rpg.prestigeUpgrades.p_arcade || 0) > 0 && rpg.arcadeBest > 0) {
+                mult += (rpg.arcadeBest / 10) * 0.01 * rpg.prestigeUpgrades.p_arcade;
+            }
+            // Мутация: Магнит Комбо и Песочницы
+            if (rpg.mutations.includes('m_magnet') && projectiles.length > 0) {
+                mult += Math.min(1.0, projectiles.length * 0.05);
+            }
+            // Мутация: Сингулярность Плодородия
+            if (rpg.mutations.includes('m_singularity')) {
+                mult *= 3;
+            }
+            return mult * frenzyMultiplier;
+        }
+
+        function getSingleBuildingCps(b) {
+            const lvl = rpg.buildings[b.id] || 0;
+            if (lvl === 0) return 0;
+            let mult = getBuildingMilestoneMult(lvl);
+
+            // Усилители конкретного здания
+            BOOSTERS.forEach(bst => {
+                const bLvl = rpg.boosters[bst.id] || 0;
+                if (bLvl > 0) {
+                    if (bst.type === 'bldMult' && bst.target === b.id) {
+                        mult *= Math.pow(2, bLvl);
+                    } else if (bst.type === 'highBldMult' && ['nano', 'orbital', 'terraform', 'quantum'].includes(b.id)) {
+                        mult *= Math.pow(2, bLvl);
+                    }
+                }
+            });
+
+            return b.cps * lvl * mult;
+        }
+
+        function getRpgCps() {
+            let rawSum = 0;
+            BUILDINGS.forEach(b => {
+                rawSum += getSingleBuildingCps(b);
+            });
+            return Math.floor(rawSum * getGlobalMultiplier());
+        }
+
+        function getCritStats() {
+            const brushLvl = rpg.boosters.b_brush || 0;
+            let chance = 0.05 + brushLvl * 0.04;
+            let mult = 3 + brushLvl * 1;
+            if (activeSkills.rush.active) {
+                chance = 1.0;
+            }
+            return { chance: Math.min(1, chance), mult };
+        }
+
+        function getRpgCpc() {
+            const shovelLvl = rpg.boosters.b_shovel || 0;
+            const plungerLvl = rpg.boosters.b_plunger || 0;
+            const rawGps = getRpgCps();
+
+            let base = 1 + (shovelLvl * 5);
+            if (plungerLvl > 0) {
+                base += rawGps * (plungerLvl * 0.03);
+            }
+            let total = base * getGlobalMultiplier();
+            if (activeSkills.press.active) {
+                total *= 5;
+            }
+            return Math.max(1, Math.floor(total));
+        }
+
+        // Расчёт стоимости массовой покупки (геометрическая прогрессия)
+        function calcBulkBuildingCost(b, mode) {
+            const owned = rpg.buildings[b.id] || 0;
+            const r = b.mult;
+            const firstCost = b.baseCost * Math.pow(r, owned);
+
+            if (mode === 1) {
+                return { count: 1, cost: Math.floor(firstCost) };
+            }
+            if (mode === 10) {
+                const cost10 = firstCost * (Math.pow(r, 10) - 1) / (r - 1);
+                return { count: 10, cost: Math.floor(cost10) };
+            }
+            // mode === 'max'
+            if (rpg.score < firstCost) {
+                return { count: 1, cost: Math.floor(firstCost) };
+            }
+            const maxN = Math.floor(Math.log(1 + (rpg.score * (r - 1)) / firstCost) / Math.log(r));
+            const count = Math.max(1, maxN);
+            const totalCost = firstCost * (Math.pow(r, count) - 1) / (r - 1);
+            return { count, cost: Math.floor(totalCost) };
+        }
+
+        function spawnFloatingText(x, y, text, isCrit = false) {
+            const el = document.createElement('div');
+            el.className = 'floating-text';
+            el.style.left = `${x}px`;
+            el.style.top = `${y}px`;
+            if (isCrit) {
+                el.style.color = '#EC4899';
+                el.style.fontSize = '1.85rem';
+            }
+            el.textContent = text;
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 800);
+        }
+
+        function updateRankUI() {
+            let currentIdx = 0;
+            for (let i = 0; i < RANKS.length; i++) {
+                if (rpg.lifetimeEarned >= RANKS[i].min) currentIdx = i;
+            }
+            const cur = RANKS[currentIdx];
+            const next = RANKS[currentIdx + 1];
+            document.getElementById('player-rank-name').textContent = cur.name;
+
+            if (next) {
+                const pct = Math.min(100, Math.max(0, ((rpg.lifetimeEarned - cur.min) / (next.min - cur.min)) * 100));
+                document.getElementById('rank-progress-bar').style.width = `${pct}%`;
+                document.getElementById('rank-progress-text').textContent = `${formatNum(rpg.lifetimeEarned)} / ${formatNum(next.min)}`;
+            } else {
+                document.getElementById('rank-progress-bar').style.width = '100%';
+                document.getElementById('rank-progress-text').textContent = 'МАКСИМАЛЬНЫЙ РАНГ!';
+            }
+        }
+
+        function updateOrbitBadges() {
+            const container = document.getElementById('reactor-orbit-badges');
+            const ownedList = BUILDINGS.filter(b => (rpg.buildings[b.id] || 0) > 0);
+            if (ownedList.length === 0) {
+                container.innerHTML = `<span style="font-size:0.75rem; color:var(--text-muted); font-weight:700;">Постройте первое здание в правой панели!</span>`;
+                return;
+            }
+            container.innerHTML = ownedList.map(b => {
+                const lvl = rpg.buildings[b.id];
+                return `<span class="orbit-badge" title="${b.name}">${b.icon} ${lvl}</span>`;
+            }).join('');
+        }
+
+        function checkRpgAchievements() {
+            let changed = false;
+            RPG_ACHIEVEMENTS.forEach(a => {
+                if (!rpg.unlockedAch.includes(a.id) && a.check(rpg)) {
+                    rpg.unlockedAch.push(a.id);
+                    rpg.bioCrystals += 2; // Награда Био-кристаллами за каждую ачивку
+                    changed = true;
+                    synth.playFanfare();
+                    showToast(`🏅 Достижение: ${a.icon} ${a.title} (+2 💎)!`);
+                }
+            });
+            if (changed) renderRpgAchievements();
+        }
+
+        function renderRpgAchievements() {
+            document.getElementById('ach-unlocked-count').textContent = rpg.unlockedAch.length;
+            const grid = document.getElementById('rpg-achievements-grid');
+            grid.innerHTML = RPG_ACHIEVEMENTS.map(a => {
+                const ok = rpg.unlockedAch.includes(a.id);
+                return `<div class="ach-card ${ok ? 'unlocked' : 'locked'}">
+                    <div style="font-size:1.45rem;">${a.icon}</div>
+                    <div>${a.title}</div>
+                </div>`;
+            }).join('');
+        }
+
+        // РЕНДЕР АКТИВНОЙ КАТЕГОРИИ МАГАЗИНА УЛУЧШЕНИЙ
+        function renderShopCategory() {
+            const container = document.getElementById('rpg-shop-container');
+            const bulkBar = document.getElementById('bulk-buy-bar');
+            bulkBar.style.display = activeShopTab === 'buildings' ? 'flex' : 'none';
+
+            if (activeShopTab === 'buildings') {
+                container.innerHTML = BUILDINGS.map(b => {
+                    const lvl = rpg.buildings[b.id] || 0;
+                    const { count, cost } = calcBulkBuildingCost(b, bulkBuyMode);
+                    const canBuy = rpg.score >= cost;
+                    const nextMilestone = MILESTONES.find(m => lvl < m);
+                    const prevMilestone = [...MILESTONES].reverse().find(m => lvl >= m) || 0;
+                    const mPct = nextMilestone ? Math.min(100, ((lvl - prevMilestone) / (nextMilestone - prevMilestone)) * 100) : 100;
+                    const curGps = Math.floor(getSingleBuildingCps(b) * getGlobalMultiplier());
+
+                    return `<div class="upgrade-item ${canBuy ? 'can-afford' : ''}">
+                        <div style="display:flex; align-items:center; gap:12px; flex:1;">
+                            <div class="upgrade-icon">${b.icon}</div>
+                            <div style="flex:1;">
+                                <div style="font-weight:900; font-size:0.95rem; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                                    <span>${b.name}</span>
+                                    <span class="stat-pill" style="padding:2px 7px; font-size:0.74rem;">Ур. ${lvl}</span>
+                                    ${curGps > 0 ? `<span style="font-size:0.75rem; color:var(--accent-secondary); font-weight:900;">+${formatNum(curGps)}/с</span>` : ''}
+                                </div>
+                                <div style="font-size:0.78rem; font-weight:700; color:var(--text-muted); margin:2px 0 5px;">${b.desc}</div>
+                                <div style="display:flex; align-items:center; gap:8px;">
+                                    <div class="progress-track" style="height:8px; max-width:140px;">
+                                        <div class="progress-fill" style="width:${mPct}%; background:#22D3EE;"></div>
+                                    </div>
+                                    <span style="font-size:0.7rem; font-weight:800; color:var(--text-muted);">
+                                        ${nextMilestone ? `Веха x2: ${lvl}/${nextMilestone}` : 'Все вехи x16!'}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="neo-btn btn-lime buy-building-btn" data-id="${b.id}" ${canBuy ? '' : 'disabled'} style="flex-shrink:0; flex-direction:column; gap:2px; padding:8px 12px;">
+                            <span style="font-size:0.72rem;">Купить +${count}</span>
+                            <span>💩 ${formatNum(cost)}</span>
+                        </button>
+                    </div>`;
+                }).join('');
+
+                container.querySelectorAll('.buy-building-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const b = BUILDINGS.find(item => item.id === btn.dataset.id);
+                        const prevLvl = rpg.buildings[b.id] || 0;
+                        const { count, cost } = calcBulkBuildingCost(b, bulkBuyMode);
+                        if (rpg.score >= cost) {
+                            rpg.score -= cost;
+                            rpg.buildings[b.id] = prevLvl + count;
+                            const newLvl = rpg.buildings[b.id];
+
+                            // Проверка прохождения вехи (Milestone)
+                            const hitMilestone = MILESTONES.find(m => prevLvl < m && newLvl >= m);
+                            if (hitMilestone) {
+                                rpg.bioCrystals += 3;
+                                synth.playUpgradeSound(3);
+                                triggerScreenShake();
+                                showToast(`🎉 ВЕХА ${hitMilestone} ур. для «${b.name}»! Доход x2 и +3 💎!`);
+                            } else {
+                                synth.playUpgradeSound(1);
+                            }
+
+                            updateRpgUI();
+                            checkRpgAchievements();
+                            saveRpgState();
+                        }
+                    });
+                });
+
+            } else if (activeShopTab === 'boosters') {
+                container.innerHTML = BOOSTERS.map(bst => {
+                    const lvl = rpg.boosters[bst.id] || 0;
+                    const isMax = lvl >= bst.maxLvl;
+                    const price = Math.floor(bst.baseCost * Math.pow(bst.mult, lvl));
+                    const canBuy = !isMax && rpg.score >= price;
+
+                    return `<div class="upgrade-item ${canBuy ? 'can-afford' : ''}">
+                        <div style="display:flex; align-items:center; gap:12px;">
+                            <div class="upgrade-icon">${bst.icon}</div>
+                            <div>
+                                <div style="font-weight:900; font-size:0.95rem;">
+                                    ${bst.name} <span class="stat-pill" style="padding:2px 7px; font-size:0.74rem;">${lvl}/${bst.maxLvl}</span>
+                                </div>
+                                <div style="font-size:0.79rem; font-weight:700; color:var(--text-muted);">${bst.desc}</div>
+                            </div>
+                        </div>
+                        <button class="neo-btn btn-gold buy-booster-btn" data-id="${bst.id}" ${canBuy ? '' : 'disabled'} style="flex-shrink:0;">
+                            ${isMax ? 'МАКС' : `💩 ${formatNum(price)}`}
+                        </button>
+                    </div>`;
+                }).join('');
+
+                container.querySelectorAll('.buy-booster-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const bst = BOOSTERS.find(i => i.id === btn.dataset.id);
+                        const lvl = rpg.boosters[bst.id] || 0;
+                        const price = Math.floor(bst.baseCost * Math.pow(bst.mult, lvl));
+                        if (lvl < bst.maxLvl && rpg.score >= price) {
+                            rpg.score -= price;
+                            rpg.boosters[bst.id] = lvl + 1;
+                            synth.playUpgradeSound(2);
+                            updateRpgUI();
+                            saveRpgState();
+                            showToast(`🔧 Улучшение «${bst.name}» повышено до ур. ${lvl + 1}!`);
+                        }
+                    });
+                });
+
+            } else if (activeShopTab === 'mutations') {
+                container.innerHTML = `<div class="mutation-tree">` + MUTATIONS.map((mut, idx) => {
+                    const owned = rpg.mutations.includes(mut.id);
+                    const reqOk = !mut.req || rpg.mutations.includes(mut.req);
+                    const canBuy = !owned && reqOk && rpg.score >= mut.costPoop && rpg.bioCrystals >= mut.costCrystals;
+
+                    return `<div class="mutation-node ${owned ? 'researched' : (!reqOk ? 'locked-branch' : '')}">
+                        <div style="display:flex; align-items:center; gap:12px;">
+                            <div class="upgrade-icon">${mut.icon}</div>
+                            <div>
+                                <div style="font-weight:900; font-size:0.95rem;">
+                                    Узел #${idx + 1}: ${mut.name}
+                                </div>
+                                <div style="font-size:0.78rem; font-weight:700; color:var(--text-muted);">${mut.desc}</div>
+                                ${!reqOk ? `<div style="font-size:0.72rem; color:#EC4899; font-weight:900;">🔒 Требуется предыдущая мутация</div>` : ''}
+                            </div>
+                        </div>
+                        <button class="neo-btn btn-cyan buy-mutation-btn" data-id="${mut.id}" ${canBuy ? '' : 'disabled'} style="flex-shrink:0; flex-direction:column; gap:2px; padding:8px 12px;">
+                            ${owned ? '✅ ИЗУЧЕНО' : `<span>💩 ${formatNum(mut.costPoop)}</span><span>💎 ${mut.costCrystals}</span>`}
+                        </button>
+                    </div>`;
+                }).join('') + `</div>`;
+
+                container.querySelectorAll('.buy-mutation-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const mut = MUTATIONS.find(m => m.id === btn.dataset.id);
+                        if (!rpg.mutations.includes(mut.id) && rpg.score >= mut.costPoop && rpg.bioCrystals >= mut.costCrystals) {
+                            rpg.score -= mut.costPoop;
+                            rpg.bioCrystals -= mut.costCrystals;
+                            rpg.mutations.push(mut.id);
+                            synth.playUpgradeSound(3);
+                            triggerScreenShake();
+                            updateRpgUI();
+                            checkRpgAchievements();
+                            saveRpgState();
+                            showToast(`🧬 Мутация «${mut.name}» успешно активирована!`);
+                        }
+                    });
+                });
+
+            } else if (activeShopTab === 'prestige') {
+                container.innerHTML = PRESTIGE_SHOP.map(p => {
+                    const lvl = rpg.prestigeUpgrades[p.id] || 0;
+                    const isMax = lvl >= p.maxLvl;
+                    const price = Math.floor(p.baseCost * Math.pow(p.mult, lvl));
+                    const canBuy = !isMax && rpg.goldenRolls >= price;
+
+                    return `<div class="upgrade-item ${canBuy ? 'can-afford' : ''}">
+                        <div style="display:flex; align-items:center; gap:12px;">
+                            <div class="upgrade-icon">${p.icon}</div>
+                            <div>
+                                <div style="font-weight:900; font-size:0.95rem;">
+                                    ${p.name} <span class="stat-pill" style="padding:2px 7px; font-size:0.74rem;">${lvl}/${p.maxLvl}</span>
+                                </div>
+                                <div style="font-size:0.79rem; font-weight:700; color:var(--text-muted);">${p.desc}</div>
+                            </div>
+                        </div>
+                        <button class="neo-btn btn-gold buy-prestige-btn" data-id="${p.id}" ${canBuy ? '' : 'disabled'} style="flex-shrink:0;">
+                            ${isMax ? 'МАКС' : `🧻 ${price}`}
+                        </button>
+                    </div>`;
+                }).join('');
+
+                container.querySelectorAll('.buy-prestige-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const p = PRESTIGE_SHOP.find(i => i.id === btn.dataset.id);
+                        const lvl = rpg.prestigeUpgrades[p.id] || 0;
+                        const price = Math.floor(p.baseCost * Math.pow(p.mult, lvl));
+                        if (lvl < p.maxLvl && rpg.goldenRolls >= price) {
+                            rpg.goldenRolls -= price;
+                            rpg.prestigeUpgrades[p.id] = lvl + 1;
+                            synth.playUpgradeSound(3);
+                            updateRpgUI();
+                            saveRpgState();
+                            showToast(`🧻 Вечное улучшение «${p.name}» куплено!`);
+                        }
+                    });
+                });
+            }
+        }
+
+        function updateRpgUI() {
+            const cpc = getRpgCpc();
+            const cps = getRpgCps();
+            const crit = getCritStats();
+            const globalMult = getGlobalMultiplier();
+
+            document.getElementById('rpg-score').textContent = formatNum(rpg.score);
+            document.getElementById('rpg-cpc').textContent = formatNum(cpc);
+            document.getElementById('rpg-cps').textContent = formatNum(cps);
+            document.getElementById('rpg-crit-stat').textContent = `${Math.round(crit.chance * 100)}% (x${crit.mult})`;
+            document.getElementById('bio-crystals-display').textContent = rpg.bioCrystals;
+            document.getElementById('golden-rolls-display').textContent = rpg.goldenRolls;
+
+            // Детальная сводка аналитики
+            document.getElementById('stat-gps').textContent = `${formatNum(cps)} / сек`;
+            document.getElementById('stat-click-crit').textContent = `+${formatNum(cpc)} / ${Math.round(crit.chance * 100)}% (x${crit.mult})`;
+            document.getElementById('stat-prestige-mult').textContent = `+${Math.round((globalMult - 1) * 100)}% (x${globalMult.toFixed(2)})`;
+
+            const totalBuildings = Object.values(rpg.buildings).reduce((a, b) => a + b, 0);
+            const totalBoosters = Object.values(rpg.boosters).reduce((a, b) => a + b, 0) + rpg.mutations.length;
+            document.getElementById('stat-total-bought').textContent = `${totalBoosters} / ${totalBuildings}`;
+
+            // Расчёт престижа (1 Золотой рулон за каждые 25 000 перегноя)
+            const claimableRolls = Math.floor(rpg.score / 25000);
+            const prestigeBtn = document.getElementById('btn-prestige');
+            document.getElementById('prestige-claim-preview').textContent = claimableRolls;
+            prestigeBtn.disabled = claimableRolls < 1;
+
+            updateRankUI();
+            updateOrbitBadges();
+            renderShopCategory();
+        }
+
+        // Переключение вкладок магазина и режима массовой покупки
+        document.querySelectorAll('#shop-category-tabs .subtab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('#shop-category-tabs .subtab-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                activeShopTab = btn.dataset.shop;
+                synth.playAction(1.1);
+                renderShopCategory();
+            });
+        });
+
+        document.querySelectorAll('#bulk-buy-bar .bulk-chip').forEach(chip => {
+            chip.addEventListener('click', () => {
+                document.querySelectorAll('#bulk-buy-bar .bulk-chip').forEach(c => c.classList.remove('active'));
+                chip.classList.add('active');
+                bulkBuyMode = chip.dataset.bulk === 'max' ? 'max' : Number(chip.dataset.bulk);
+                synth.playAction(1.15);
+                renderShopCategory();
+            });
+        });
+
+        // Логика выполнения клика (используется игроком и Робо-мухой)
+        const clickTarget = document.getElementById('rpg-click-target');
+        const mascotBox = document.getElementById('rpg-mascot-container');
+
+        function performBossClick(clientX, clientY, isAuto = false) {
+            let gain = getRpgCpc();
+            const crit = getCritStats();
+            const isCrit = Math.random() < crit.chance;
+            if (isCrit) {
+                gain *= crit.mult;
+            }
+            // Мутация: Ген Двойного Урожая
+            if (rpg.mutations.includes('m_double') && Math.random() < 0.25) {
+                gain *= 2;
+            }
+
+            rpg.score += gain;
+            rpg.lifetimeEarned += gain;
+
+            if (!isAuto) {
+                rpg.totalClicks++;
+                // Кристаллический синтез: каждые 100 кликов +3 кристалла, базово каждые 50 кликов +1 кристалл
+                if (rpg.totalClicks % 50 === 0) {
+                    const bonusCrystals = rpg.mutations.includes('m_crystal_mine') ? 3 : 1;
+                    rpg.bioCrystals += bonusCrystals;
+                    showToast(`💎 Добыты Био-кристаллы: +${bonusCrystals}!`);
+                }
+
+                mascotBox.classList.remove('animate-squish');
+                void mascotBox.offsetWidth;
+                mascotBox.classList.add('animate-squish');
+
+                const rect = clickTarget.getBoundingClientRect();
+                const x = clientX || (rect.left + rect.width / 2);
+                const y = clientY || (rect.top + 20);
+                spawnFloatingText(x, y - 16, `${isCrit ? '💥 КРИТ! ' : ''}+${formatNum(gain)} 💩`, isCrit);
+                synth.playAction(isCrit ? 1.45 : (0.95 + Math.random() * 0.25));
+            }
+
+            updateRpgUI();
+            checkRpgAchievements();
+        }
+
+        clickTarget.addEventListener('click', (e) => {
+            performBossClick(e.clientX, e.clientY, false);
+        });
+
+        // АКТИВНЫЕ НАВЫКИ (БУСТЫ С КУЛДАУНОМ)
+        function activateSkill(key) {
+            const sk = activeSkills[key];
+            if (sk.cd > 0 || sk.active) return;
+
+            const cdMult = rpg.mutations.includes('m_cooldown') ? 0.65 : 1.0;
+            sk.cd = Math.ceil(sk.maxCd * cdMult);
+            rpg.skillsUsed++;
+            synth.playSkillBoost();
+            triggerScreenShake();
+
+            if (key === 'press') {
+                sk.active = true;
+                sk.remain = sk.duration;
+                showToast('🔨 ТУРБО-ПРЕС АКТИВИРОВАН! Сила клика x5 на 10 секунд!');
+            } else if (key === 'meteor') {
+                const bonus = Math.max(150, getRpgCps() * 30);
+                rpg.score += bonus;
+                rpg.lifetimeEarned += bonus;
+                showToast(`☄️ МЕТЕОРИТНЫЙ ДОЖДЬ! Мгновенно получено +${formatNum(bonus)} 💩!`);
+                for (let i = 0; i < 12; i++) {
+                    setTimeout(() => {
+                        spawnSandboxItem(80 + Math.random() * (window.innerWidth - 160), 40, false);
+                    }, i * 50);
+                }
+            } else if (key === 'rush') {
+                sk.active = true;
+                sk.remain = sk.duration;
+                showToast('👑 ЗОЛОТАЯ ЛИХОРАДКА! 100% шанс критического клика на 12 секунд!');
+            }
+
+            updateRpgUI();
+            checkRpgAchievements();
+        }
+
+        document.getElementById('skill-press').addEventListener('click', () => activateSkill('press'));
+        document.getElementById('skill-meteor').addEventListener('click', () => activateSkill('meteor'));
+        document.getElementById('skill-rush').addEventListener('click', () => activateSkill('rush'));
+
+        // Тик таймеров бустов и кулдаунов (каждые 0.5 сек)
+        setInterval(() => {
+            Object.entries(activeSkills).forEach(([key, sk]) => {
+                const btn = document.getElementById(`skill-${key}`);
+                const cdOverlay = document.getElementById(`cd-${key}`);
+                const statusEl = document.getElementById(`status-${key}`);
+
+                if (sk.active) {
+                    sk.remain = Math.max(0, sk.remain - 0.5);
+                    btn.classList.add('running');
+                    statusEl.textContent = `АКТИВЕН: ${sk.remain.toFixed(1)}с`;
+                    if (sk.remain <= 0) {
+                        sk.active = false;
+                        btn.classList.remove('running');
+                        updateRpgUI();
+                    }
+                }
+
+                if (sk.cd > 0) {
+                    sk.cd = Math.max(0, sk.cd - 0.5);
+                    btn.disabled = true;
+                    const maxActualCd = sk.maxCd * (rpg.mutations.includes('m_cooldown') ? 0.65 : 1.0);
+                    cdOverlay.style.height = `${(sk.cd / maxActualCd) * 100}%`;
+                    if (!sk.active) {
+                        statusEl.textContent = `КД: ${Math.ceil(sk.cd)}с`;
+                    }
+                } else {
+                    btn.disabled = false;
+                    cdOverlay.style.height = '0%';
+                    if (!sk.active) {
+                        statusEl.textContent = key === 'press' ? 'x5 Клик (10с)' : (key === 'meteor' ? '+30с GPS' : '100% Крит (12с)');
+                    }
+                }
+            });
+
+            // Авто-кликер «Робо-муха» (если изучена мутация)
+            if (rpg.mutations.includes('m_robomouse')) {
+                performBossClick(0, 0, true);
+            }
+        }, 500);
+
+        // Престиж («Великий Смыв Перерождения»)
+        document.getElementById('btn-prestige').addEventListener('click', () => {
+            const claimable = Math.floor(rpg.score / 25000);
+            if (claimable >= 1) {
+                rpg.goldenRolls += claimable;
+                rpg.bioCrystals += claimable * 2;
+                const startBonus = (rpg.prestigeUpgrades.p_start || 0) * 2500;
+                rpg.score = startBonus;
+                rpg.buildings = {};
+                rpg.boosters = {};
+                synth.playFlush();
+                triggerScreenShake();
+                updateRpgUI();
+                checkRpgAchievements();
+                saveRpgState();
+                showToast(`🌀 Великий Смыв завершён! Получено +${claimable} 🧻 и +${claimable * 2} 💎!`);
+            }
+        });
+
+        // Экспорт сохранения в буфер обмена
+        document.getElementById('btn-export-save').addEventListener('click', () => {
+            const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(rpg))));
+            const ta = document.createElement('textarea');
+            ta.value = encoded;
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                synth.playFanfare();
+                showToast('💾 Код сохранения скопирован в буфер обмена!');
+            } catch (e) {
+                showToast('⚠️ Ошибка копирования сохранения');
+            }
+            ta.remove();
+        });
+
+        // Двухшаговый сброс прогресса (без confirm())
+        const hardResetBtn = document.getElementById('btn-hard-reset');
+        let resetTimer = null;
+        hardResetBtn.addEventListener('click', () => {
+            if (hardResetBtn.dataset.armed === '1') {
+                rpg = getDefaultRpgState();
+                saveRpgState();
+                updateRpgUI();
+                renderRpgAchievements();
+                hardResetBtn.dataset.armed = '0';
+                hardResetBtn.textContent = '🔄 Сброс';
+                showToast('🗑️ Прогресс полностью сброшен!');
+            } else {
+                hardResetBtn.dataset.armed = '1';
+                hardResetBtn.textContent = '⚠️ Точно? Нажми снова';
+                clearTimeout(resetTimer);
+                resetTimer = setTimeout(() => {
+                    hardResetBtn.dataset.armed = '0';
+                    hardResetBtn.textContent = '🔄 Сброс';
+                }, 3000);
+            }
+        });
+
+        // Пассивный доход раз в 250мс
+        setInterval(() => {
+            const cps = getRpgCps();
+            if (cps > 0) {
+                const delta = cps / 4;
+                rpg.score += delta;
+                rpg.lifetimeEarned += delta;
+                document.getElementById('rpg-score').textContent = formatNum(rpg.score);
+                updateRankUI();
+
+                // Обновление состояния кнопок покупки
+                document.querySelectorAll('.buy-building-btn').forEach(btn => {
+                    const b = BUILDINGS.find(i => i.id === btn.dataset.id);
+                    const { cost } = calcBulkBuildingCost(b, bulkBuyMode);
+                    const canBuy = rpg.score >= cost;
+                    if (btn.disabled === canBuy) {
+                        renderShopCategory();
+                    }
+                });
+                checkRpgAchievements();
+            }
+        }, 250);
+
+        setInterval(saveRpgState, 5000);
+
+        // Случайное событие: Золотая Муха (усиливается перком престижа «Феромон Золотой Мухи»)
+        function spawnGoldenFlyEvent() {
+            if (document.querySelector('.golden-event-entity')) return;
+            const pheromoneLvl = rpg.prestigeUpgrades.p_flies || 0;
+            const multVal = pheromoneLvl > 0 ? 15 : 10;
+
+            const entity = document.createElement('button');
+            entity.className = 'golden-event-entity';
+            entity.style.top = `${18 + Math.random() * 45}%`;
+            entity.innerHTML = `🪰✨ ЗОЛОТАЯ МУХА! ЖМИ (x${multVal})`;
+            document.body.appendChild(entity);
+
+            entity.addEventListener('click', (e) => {
+                e.stopPropagation();
+                entity.remove();
+                rpg.goldenCaught++;
+                const crystalGain = rpg.mutations.includes('m_crystal_mine') ? 4 : 1;
+                rpg.bioCrystals += crystalGain;
+                frenzyMultiplier = multVal;
+                const badge = document.getElementById('frenzy-badge');
+                badge.textContent = `⚡ БЕЗУМИЕ x${multVal}!`;
+                badge.style.display = 'inline-block';
+                synth.playFanfare();
+                triggerScreenShake();
+                updateRpgUI();
+                checkRpgAchievements();
+                showToast(`⚡ БЕЗУМИЕ x${multVal} на 15 сек + ${crystalGain} 💎!`);
+
+                clearTimeout(frenzyTimeout);
+                frenzyTimeout = setTimeout(() => {
+                    frenzyMultiplier = 1;
+                    badge.style.display = 'none';
+                    updateRpgUI();
+                    showToast(`⏱️ Бонус x${multVal} завершился.`);
+                }, 15000);
+            });
+
+            setTimeout(() => {
+                if (entity.parentNode) entity.remove();
+            }, 9100);
+        }
+
+        setInterval(() => {
+            const chance = 0.45 + (rpg.prestigeUpgrades.p_flies || 0) * 0.18;
+            if (Math.random() < chance) spawnGoldenFlyEvent();
+        }, 20000);
+
+        updateRpgUI();
+        renderRpgAchievements();
+
+        /* ----------------------------------------------------------------------
+           7. ЛАБОРАТОРИЯ: БРИСТОЛЬСКАЯ ШКАЛА 2.0 & ЭКО-КАЛЬКУЛЯТОР
+           ---------------------------------------------------------------------- */
+        const BRISTOL_2 = [
+            {
+                t: 1, title: 'Космические орешки', hydration: 15, fiber: 20,
+                svg: `<svg viewBox="0 0 80 46" width="76" height="44"><circle cx="18" cy="18" r="7" fill="#78350F" stroke="#3E1504" stroke-width="3"/><circle cx="40" cy="14" r="6" fill="#92400E" stroke="#3E1504" stroke-width="3"/><circle cx="60" cy="20" r="7" fill="#78350F" stroke="#3E1504" stroke-width="3"/><circle cx="28" cy="34" r="6" fill="#78350F" stroke="#3E1504" stroke-width="3"/><circle cx="52" cy="35" r="7" fill="#92400E" stroke="#3E1504" stroke-width="3"/></svg>`,
+                diag: 'Режим «Астероидный пояс» ☄️',
+                desc: 'Отдельные твёрдые шарики, которым явно не хватило воды в путешествии по организму.',
+                recipe: 'Рецепт дня: 2 больших стакана тёплой воды + тарелка овсянки с киви или черносливом!'
+            },
+            {
+                t: 2, title: 'Шишка-крепыш', hydration: 35, fiber: 40,
+                svg: `<svg viewBox="0 0 80 46" width="76" height="44"><rect x="12" y="13" width="56" height="20" rx="10" fill="#78350F" stroke="#3E1504" stroke-width="3"/><circle cx="26" cy="21" r="5" fill="#B45309"/><circle cx="41" cy="25" r="6" fill="#B45309"/><circle cx="55" cy="20" r="5" fill="#B45309"/></svg>`,
+                diag: 'Режим «Горный хребет» ⛰️',
+                desc: 'Форма уже собралась воедино, но рельеф говорит о лёгкой застенчивости и дефиците влаги.',
+                recipe: 'Рецепт дня: Салат из свежих огурцов и авокадо с ложкой льняного или оливкового масла.'
+            },
+            {
+                t: 3, title: 'Кукурузный початок', hydration: 65, fiber: 70,
+                svg: `<svg viewBox="0 0 80 46" width="76" height="44"><rect x="12" y="12" width="56" height="22" rx="11" fill="#92400E" stroke="#3E1504" stroke-width="3"/><path d="M26 14 L29 22 M40 14 L38 23 M54 15 L51 24" stroke="#3E1504" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+                diag: 'Режим «Уверенный хорошист» 👍',
+                desc: 'Солидная классика с декоративными трещинками на поверхности. Почти олимпийский результат!',
+                recipe: 'Рецепт дня: Стакан кефира на ночь и горсть ягод — завтра будет 10 из 10!'
+            },
+            {
+                t: 4, title: 'Золотой Эталон', hydration: 95, fiber: 95,
+                svg: `<svg viewBox="0 0 80 46" width="76" height="44"><path d="M12 27 Q40 12 68 27" stroke="#D97706" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M22 20 Q40 13 58 20" stroke="#FDE047" stroke-width="3.5" stroke-linecap="round" fill="none"/></svg>`,
+                diag: 'Режим «Музейный Шедевр (10/10)» 🏆',
+                desc: 'Гладкий, мягкий, идеальной аэродинамики! Этот экспонат достоин золотой рамки в Лувре.',
+                recipe: 'Рецепт дня: Вы — эталон баланса! Продолжайте пить воду и радоваться жизни!'
+            },
+            {
+                t: 5, title: 'Мягкие облачка', hydration: 80, fiber: 60,
+                svg: `<svg viewBox="0 0 80 46" width="76" height="44"><ellipse cx="22" cy="22" rx="11" ry="8" fill="#B45309" stroke="#3E1504" stroke-width="3"/><ellipse cx="48" cy="18" rx="12" ry="8" fill="#B45309" stroke="#3E1504" stroke-width="3"/><ellipse cx="40" cy="32" rx="13" ry="8" fill="#92400E" stroke="#3E1504" stroke-width="3"/></svg>`,
+                diag: 'Режим «Воздушный зефир» ☁️',
+                desc: 'Мягкие кусочки с чёткими краями, покидающие станцию быстро и без лишнего шума.',
+                recipe: 'Рецепт дня: Спелый банан и тарелка гречневой или рисовой каши добавят основательности.'
+            },
+            {
+                t: 6, title: 'Шоколадный мусс', hydration: 50, fiber: 30,
+                svg: `<svg viewBox="0 0 80 46" width="76" height="44"><path d="M14 33 Q24 12 40 23 Q56 10 66 33 Q40 40 14 33 Z" fill="#D97706" stroke="#3E1504" stroke-width="3" stroke-linejoin="round"/></svg>`,
+                diag: 'Режим «Абстракционизм» 🎨',
+                desc: 'Пушистая, рыхлая консистенция. Видимо, организм решил устроить внеплановую генеральную уборку.',
+                recipe: 'Рецепт дня: Тёплый ромашковый чай, печёное яблоко и пауза от острого.'
+            },
+            {
+                t: 7, title: 'Турбо-Водопад', hydration: 10, fiber: 15,
+                svg: `<svg viewBox="0 0 80 46" width="76" height="44"><path d="M12 22 Q26 13 40 22 T68 22" stroke="#F59E0B" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M16 33 Q32 25 48 33 T66 32" stroke="#D97706" stroke-width="5" stroke-linecap="round" fill="none"/></svg>`,
+                diag: 'Режим «Сверхзвуковой Форсаж» 🏎️💨',
+                desc: 'Никаких твёрдых частиц — чистая гидродинамика! Требуется стратегическая близость к базе.',
+                recipe: 'Рецепт дня: Срочно восполняем запасы воды и электролитов, едим сухарики и отдыхаем!'
+            }
+        ];
+
+        let activeBristol = 4;
+
+        function renderBristol2() {
+            const grid = document.getElementById('bristol-2-grid');
+            grid.innerHTML = BRISTOL_2.map(item => `
+                <button class="bristol-card ${item.t === activeBristol ? 'active' : ''}" data-t="${item.t}">
+                    <div style="font-size:0.75rem; font-weight:900; margin-bottom:4px;">ТИП ${item.t}</div>
+                    ${item.svg}
+                    <div style="font-size:0.78rem; font-weight:800; margin-top:4px;">${item.title}</div>
+                </button>
+            `).join('');
+
+            const cur = BRISTOL_2.find(i => i.t === activeBristol);
+            document.getElementById('bristol-2-detail').innerHTML = `
+                <div class="grid-2">
+                    <div>
+                        <div class="section-badge">Заключение лаборатории • Тип №${cur.t}</div>
+                        <h3 style="font-size:1.45rem; font-weight:900; margin-bottom:6px;">${cur.diag}</h3>
+                        <p style="font-weight:700; color:var(--text-muted); line-height:1.5; margin-bottom:12px;">${cur.desc}</p>
+                        <div class="stat-pill" style="background:#A3E635; color:#1A2E05; display:block;">
+                            🥗 ${cur.recipe}
+                        </div>
+                    </div>
+                    <div style="display:flex; flex-direction:column; justify-content:center; gap:12px;">
+                        <div>
+                            <div style="display:flex; justify-content:space-between; font-size:0.82rem; font-weight:900; margin-bottom:4px;">
+                                <span>💧 Баланс гидратации</span>
+                                <span>${cur.hydration}%</span>
+                            </div>
+                            <div class="progress-track"><div class="progress-fill" style="width:${cur.hydration}%; background:#22D3EE;"></div></div>
+                        </div>
+                        <div>
+                            <div style="display:flex; justify-content:space-between; font-size:0.82rem; font-weight:900; margin-bottom:4px;">
+                                <span>🌾 Индекс клетчатки</span>
+                                <span>${cur.fiber}%</span>
+                            </div>
+                            <div class="progress-track"><div class="progress-fill" style="width:${cur.fiber}%; background:#84CC16;"></div></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            grid.querySelectorAll('.bristol-card').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activeBristol = Number(btn.dataset.t);
+                    synth.playAction(0.75 + activeBristol * 0.09);
+                    renderBristol2();
+                });
+            });
+        }
+        renderBristol2();
+
+        // Калькулятор «Твой след в истории Земли»
+        function updateEcoCalculator() {
+            const age = Number(document.getElementById('calc-age').value);
+            const coffee = Number(document.getElementById('calc-coffee').value);
+            const fiber = Number(document.getElementById('calc-fiber').value);
+
+            document.getElementById('calc-age-val').textContent = age;
+            document.getElementById('calc-coffee-val').textContent = coffee;
+            document.getElementById('calc-fiber-val').textContent = fiber;
+
+            // Шуточная формула: ~50 кг/год базово + бонус от кофе и клетчатки
+            const yearlyKg = 48 + (coffee * 3.5) + (fiber * 0.18);
+            const totalTons = ((age * yearlyKg) / 1000).toFixed(2);
+            const trees = Math.max(1, Math.round(totalTons * 42));
+
+            document.getElementById('calc-tons-result').textContent = totalTons;
+            document.getElementById('calc-trees-result').textContent = trees;
+
+            let title = 'Юный Садовод';
+            if (totalTons >= 4.5) title = 'Титан Биосферы 🌍👑';
+            else if (totalTons >= 2.5) title = 'Архитектор Плодородия 🌳';
+            else if (totalTons >= 1.0) title = 'Хранитель Лесного Баланса 🍃';
+            document.getElementById('calc-title-result').textContent = title;
+        }
+
+        ['calc-age', 'calc-coffee', 'calc-fiber'].forEach(id => {
+            document.getElementById(id).addEventListener('input', updateEcoCalculator);
+        });
+        updateEcoCalculator();
+
+        /* ----------------------------------------------------------------------
+           8. АРКАДНАЯ МИНИ-ИГРА «ЛОВЕЦ ЗОЛОТЫХ КУЧЕК»
+           ---------------------------------------------------------------------- */
+        const arcCanvas = document.getElementById('arcade-canvas');
+        const aCtx = arcCanvas.getContext('2d');
+        let arcadeRunning = false;
+        let arcadeScore = 0;
+        let arcadeLives = 3;
+        let playerX = arcCanvas.width / 2;
+        let fallingItems = [];
+        let keysDown = {};
+
+        document.getElementById('arcade-best').textContent = rpg.arcadeBest || 0;
+
+        window.addEventListener('keydown', e => { keysDown[e.key] = true; });
+        window.addEventListener('keyup', e => { keysDown[e.key] = false; });
+
+        function movePlayerToClientX(clientX) {
+            const rect = arcCanvas.getBoundingClientRect();
+            const scaleX = arcCanvas.width / rect.width;
+            playerX = Math.max(45, Math.min(arcCanvas.width - 45, (clientX - rect.left) * scaleX));
+        }
+
+        arcCanvas.addEventListener('mousemove', e => {
+            if (arcadeRunning) movePlayerToClientX(e.clientX);
+        });
+
+        arcCanvas.addEventListener('touchmove', e => {
+            if (arcadeRunning && e.touches[0]) {
+                e.preventDefault();
+                movePlayerToClientX(e.touches[0].clientX);
+            }
+        }, { passive: false });
+
+        function startArcade() {
+            arcadeRunning = true;
+            arcadeScore = 0;
+            arcadeLives = 3;
+            fallingItems = [];
+            playerX = arcCanvas.width / 2;
+            updateArcadeHUD();
+            synth.playFanfare();
+        }
+
+        function updateArcadeHUD() {
+            document.getElementById('arcade-score').textContent = arcadeScore;
+            document.getElementById('arcade-lives').textContent = '❤️'.repeat(Math.max(0, arcadeLives)) || '💀';
+            if (arcadeScore > (rpg.arcadeBest || 0)) {
+                rpg.arcadeBest = arcadeScore;
+                document.getElementById('arcade-best').textContent = rpg.arcadeBest;
+                checkRpgAchievements();
+                saveRpgState();
+            }
+        }
+
+        document.getElementById('btn-start-arcade').addEventListener('click', startArcade);
+
+        function spawnArcadeDrop() {
+            const r = Math.random();
+            let type = 'poop'; // +10
+            let emoji = '💩';
+            let points = 10;
+            let bad = false;
+
+            if (r < 0.14) {
+                type = 'gold'; emoji = '👑'; points = 50;
+            } else if (r < 0.30) {
+                type = 'roll'; emoji = '🧻'; points = 30;
+            } else if (r < 0.48) {
+                type = 'plunger'; emoji = '🪠'; bad = true;
+            } else if (r < 0.62) {
+                type = 'bomb'; emoji = '💣'; bad = true;
+            }
+
+            fallingItems.push({
+                x: 40 + Math.random() * (arcCanvas.width - 80),
+                y: -30,
+                vy: 3.2 + Math.random() * 2.5 + (arcadeScore * 0.008),
+                emoji,
+                points,
+                bad
+            });
+        }
+
+        let arcadeSpawnTick = 0;
+
+        function arcadeLoop() {
+            aCtx.clearRect(0, 0, arcCanvas.width, arcCanvas.height);
+
+            // Рисуем Золотой Унитаз игрока
+            const py = arcCanvas.height - 46;
+            aCtx.save();
+            aCtx.translate(playerX, py);
+            // Основание
+            aCtx.fillStyle = '#FBBF24';
+            aCtx.strokeStyle = '#3E1504';
+            aCtx.lineWidth = 4;
+            aCtx.beginPath();
+            aCtx.roundRect(-38, -14, 76, 32, 12);
+            aCtx.fill();
+            aCtx.stroke();
+            // Вода внутри
+            aCtx.fillStyle = '#22D3EE';
+            aCtx.beginPath();
+            aCtx.ellipse(0, -14, 32, 8, 0, 0, Math.PI * 2);
+            aCtx.fill();
+            aCtx.stroke();
+            aCtx.restore();
+
+            if (arcadeRunning) {
+                if (keysDown['ArrowLeft'] || keysDown['a'] || keysDown['A']) playerX = Math.max(45, playerX - 8);
+                if (keysDown['ArrowRight'] || keysDown['d'] || keysDown['D']) playerX = Math.min(arcCanvas.width - 45, playerX + 8);
+
+                arcadeSpawnTick++;
+                if (arcadeSpawnTick % 34 === 0) {
+                    spawnArcadeDrop();
+                }
+
+                for (let i = fallingItems.length - 1; i >= 0; i--) {
+                    const it = fallingItems[i];
+                    it.y += it.vy;
+
+                    aCtx.font = '36px "Apple Color Emoji", "Segoe UI Emoji", sans-serif';
+                    aCtx.textAlign = 'center';
+                    aCtx.textBaseline = 'middle';
+                    aCtx.fillText(it.emoji, it.x, it.y);
+
+                    // Проверка поимки
+                    if (Math.abs(it.x - playerX) < 46 && Math.abs(it.y - py) < 28) {
+                        if (it.bad) {
+                            arcadeLives--;
+                            synth.playAction(0.5);
+                            triggerScreenShake();
+                            if (arcadeLives <= 0) {
+                                arcadeRunning = false;
+                                showToast(`💥 Игра окончена! Ваш счёт: ${arcadeScore}`);
+                            }
+                        } else {
+                            arcadeScore += it.points;
+                            synth.playAction(1.3);
+                        }
+                        updateArcadeHUD();
+                        fallingItems.splice(i, 1);
+                        continue;
+                    }
+
+                    if (it.y > arcCanvas.height + 30) {
+                        fallingItems.splice(i, 1);
+                    }
+                }
+            } else {
+                // Заставка на холсте
+                aCtx.fillStyle = 'rgba(20, 14, 28, 0.55)';
+                aCtx.fillRect(0, 0, arcCanvas.width, arcCanvas.height);
+                aCtx.fillStyle = '#FFFBEB';
+                aCtx.font = '900 26px system-ui, sans-serif';
+                aCtx.textAlign = 'center';
+                aCtx.fillText(arcadeLives <= 0 ? `ИГРА ОКОНЧЕНА! СЧЁТ: ${arcadeScore}` : 'НАЖМИ «▶️ НАЧАТЬ ИГРУ»', arcCanvas.width / 2, arcCanvas.height / 2);
+            }
+
+            requestAnimationFrame(arcadeLoop);
+        }
+        arcadeLoop();
+
+        /* ----------------------------------------------------------------------
+           9. ЭНЦИКЛОПЕДИЯ ФАКТОВ И ЦИТАТ
+           ---------------------------------------------------------------------- */
+        const WIKI_FACTS = [
+            { cat: 'nature', catLabel: '🐾 Животный мир', text: 'У вомбатов какашки имеют форму аккуратных кубиков! Это помогает им метить территорию так, чтобы «кирпичики» не скатывались со склонов.', src: 'Австралийский Институт Кубической Биологии', wows: 142 },
+            { cat: 'nature', catLabel: '🐾 Животный мир', text: 'Белый песок на знаменитых пляжах Гавайев на 70% состоит из переработанных кораллов, которые съели и аккуратно вывели рыбы-попугаи.', src: 'Морской Институт Курортного Отдыха', wows: 218 },
+            { cat: 'space', catLabel: '🚀 Космос', text: 'Астронавты миссии «Аполлон» оставили на Луне 96 мешков с отходами. Учёные мечтают изучить их, чтобы узнать, выжили ли там земные микроорганизмы.', src: 'Космический Архив NASA', wows: 189 },
+            { cat: 'history', catLabel: '🏛️ История и культура', text: 'Эмодзи 💩 было создано в Японии в 1997 году и символизировало «удачу» — в японском языке слова «унко» (какашка) и «ун» (удача) созвучны!', src: 'Музей Цифровой Культуры Токио', wows: 315 },
+            { cat: 'science', catLabel: '🔬 Наука и природа', text: 'Пингвиньи колонии в Антарктиде настолько огромны, что следы их жизнедеятельности на белом снегу отлично видны даже со спутников из космоса!', src: 'Полярная Орбитальная Станция', wows: 164 },
+            { cat: 'science', catLabel: '🔬 Наука и природа', text: '«То, что для одного — отходы, для дождевого червя — банкет в пятизвёздочном ресторане с мишленовскими звёздами!»', src: 'Народная мудрость агрономов', wows: 127 },
+            { cat: 'nature', catLabel: '🐾 Животный мир', text: 'Один взрослый слон производит до 100 кг первоклассного удобрения в день, распространяя семена деревьев на десятки километров вокруг.', src: 'Департамент Саванны', wows: 153 }
+        ];
+
+        let currentWikiCat = 'all';
+        let currentWikiObj = WIKI_FACTS[0];
+
+        function showRandomWiki() {
+            const pool = currentWikiCat === 'all' ? WIKI_FACTS : WIKI_FACTS.filter(f => f.cat === currentWikiCat);
+            let next = pool[Math.floor(Math.random() * pool.length)];
+            if (pool.length > 1 && next === currentWikiObj) {
+                next = pool[(pool.indexOf(next) + 1) % pool.length];
+            }
+            currentWikiObj = next;
+            document.getElementById('wiki-cat-badge').textContent = next.catLabel;
+            document.getElementById('wiki-fact-text').textContent = next.text;
+            document.getElementById('wiki-fact-source').textContent = `— ${next.src}`;
+            document.getElementById('wow-count').textContent = next.wows;
+        }
+
+        document.querySelectorAll('#wiki-categories .skin-chip').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('#wiki-categories .skin-chip').forEach(b => b.classList.remove('selected'));
+                btn.classList.add('selected');
+                currentWikiCat = btn.dataset.cat;
+                showRandomWiki();
+                synth.playAction(1.1);
+            });
+        });
+
+        document.getElementById('btn-next-wiki').addEventListener('click', () => {
+            showRandomWiki();
+            synth.playAction(1.15);
+        });
+
+        document.getElementById('btn-wow-vote').addEventListener('click', () => {
+            currentWikiObj.wows++;
+            document.getElementById('wow-count').textContent = currentWikiObj.wows;
+            synth.playFanfare();
+        });
+
+        document.getElementById('btn-copy-wiki').addEventListener('click', () => {
+            const str = `${currentWikiObj.text} (${currentWikiObj.src})`;
+            const ta = document.createElement('textarea');
+            ta.value = str;
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                synth.playFanfare();
+                showToast('📋 Факт скопирован в буфер обмена!');
+            } catch (e) {
+                showToast('⚠️ Не удалось скопировать');
+            }
+            ta.remove();
+        });
+    })();
+    </script>
+</body>
+</html>
+```
